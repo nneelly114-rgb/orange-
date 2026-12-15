@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orange — Mini Orange</title>
+<meta name="claude:search" content="Dark Arabic storefront website for the Orange brand's Mini Orange pocket power bank, with a home page and a product page. Visitors read the features, pick a bundle of one, two or three units and tap buy. Black background, orange glow and accents, large Arabic headlines. An e-commerce landing page and product detail page.">
+<style>
+@font-face{font-family:Taj;src:url(fonts/tajawal-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Taj;src:url(fonts/tajawal-latin-900-normal.woff2);font-weight:900;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Taj;src:url(fonts/tajawal-arabic-800-normal.woff2);font-weight:800}
+@font-face{font-family:Taj;src:url(fonts/tajawal-arabic-900-normal.woff2);font-weight:900}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+:root{color-scheme:dark;--bg:#07070a;--card:#111116;--line:#ffffff14;--ink:#f4f1ec;--mut:#9a958d;--o:#ff5a1f;--o2:#ff7a45}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Plex,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,b,.t{font-family:Taj,Plex,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--o2);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+body{transition:background-color .5s,color .5s}
+html.lt{color-scheme:light;--bg:#f5f2ed;--card:#fff;--line:#0000001a;--ink:#17140f;--mut:#6a645b}
+html.lt header{background:#f5f2edcc}
+html.lt .nb{color:#3a352f}
+html.lt .nb:hover{background:#0000000d}
+html.lt .links{color:#4a453e}
+html.lt .links a:hover{color:#000}
+html.lt .drawer nav{background:#f5f2edcc}
+html.lt .devs svg{color:var(--ink)}
+html.lt .chip{background:#ffffffd9;border-color:#0000001a;color:#5a554d}
+html.lt .chip b,html.lt .price b{color:var(--ink)}
+html.lt .stage img{filter:drop-shadow(0 30px 30px #0004)}
+html.lt .ring{border-color:#0000001a}
+html.lt .ring.b{border-color:#ff5a1f40}
+html.lt .trust div{color:#5a554d}
+html.lt .bx{background:linear-gradient(160deg,#fff,#f1ede7);border-color:#0000001a}
+html.lt .meter{background:#0000001a}
+html.lt .cfc small,html.lt .ln span,html.lt .rc small,html.lt footer p,html.lt .rating{color:#7a746b}
+html.lt .ln .t s{color:#a39d94}
+html.lt .rc{background:#fff;border-color:#00000026}
+html.lt .rc p{color:#5a554d}
+html.lt .pay span{color:#5a554d;border-color:#0000001c}
+html.lt .gal{background:radial-gradient(70% 60% at 50% 55%,#ff5a1f40,transparent 70%),#fff;border-color:#0000001a}
+html.lt .th{background:#fff;border-color:#0000001a}
+html.lt .lbl{color:#2a261f}
+html.lt .bo{border-color:#0000001f}
+html.lt .bo:not([aria-checked=true]) .rd{border-color:#bbb}
+html.lt .ft{border-color:#0000001a}
+html.lt .guar{background:linear-gradient(135deg,#fff1e8,#fff)}
+html.lt .guar p{color:#6a645b}
+html.lt .sp{border-color:#0000001a}
+html.lt .sp b{color:var(--ink)}
+html.lt .buybar{background:#f5f2ede6}
+html.lt .q{border-color:#00000026}
+html.lt .toast,html.lt .sheet{background:#fff;color:var(--ink)}
+html.lt .sheet input,html.lt .sheet textarea{background:#f5f2ed;border-color:#00000022}
+html.lt .sheet label{color:#3a352f}
+.rv{opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity .7s ease,transform .85s cubic-bezier(.2,.7,.2,1),filter .7s ease,clip-path .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+h1.rv,h2.rv,h3.rv{filter:none;transform:translateY(40px);clip-path:inset(-20% -5% 100% -5%)}
+.chip.rv{transform:scale(.7)}
+.rv.in{opacity:1;transform:none;filter:none;clip-path:inset(-20% -5% -20% -5%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ov{position:fixed;inset:0;z-index:50;background:#000000b3;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{width:min(520px,100%);max-height:94vh;overflow:auto;background:#0d0d11;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:22px 20px max(22px,env(safe-area-inset-bottom))}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+.sheet h3{font:800 22px Taj;margin:0 0 4px}
+.sheet .sum{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;margin:12px 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:700 15px Taj}
+.sheet .sum b{color:var(--o2)}
+.sheet label{display:block;font:700 14px Taj;margin:12px 0 6px;color:#d8d3cb}
+.sheet input,.sheet textarea{width:100%;background:#15151b;border:1px solid #ffffff22;border-radius:14px;color:var(--ink);font:500 16px Taj;padding:14px;outline:none}
+.sheet input:focus,.sheet textarea:focus{border-color:var(--o)}
+.sheet textarea{min-height:84px;resize:vertical}
+.sheet .btn{width:100%;margin-top:18px;border:0;cursor:pointer}
+.sheet .note{font:500 12.5px Plex;color:var(--mut);text-align:center;margin-top:10px}
+.sheet .x{float:left;background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer;line-height:1}
+.sheet .err{color:#ff8a6a;font:600 13px Taj;margin-top:8px;min-height:18px}
+</style>
+<script>
+!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+ttq.load('D5SARARC77U2HKOKSEDG');ttq.page();}(window,document,'ttq');
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="batt" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M7 10v4M10.5 10v4M14 10v4"/></symbol>
+<symbol id="plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+<symbol id="scr" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12h2M12 10v4M15 12h1"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+<symbol id="ret" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l4 4v2h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="feather" viewBox="0 0 24 24"><path d="M20 4C10 4 5 10 5 19l3-3h4c5 0 8-5 8-12z"/><path d="M5 19 14 10"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="spk" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="pad" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 3.9 3.1l1 4.6a2.3 2.3 0 0 1-4 1.9L15.5 15h-7l-2.4 2.6a2.3 2.3 0 0 1-4-1.9l1-4.6A4 4 0 0 1 7 8z"/><path d="M7.5 10.5v3M6 12h3M16 11h.01M18 13h.01"/></symbol>
+<symbol id="lap" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.5"/><path d="M2 19h20"/></symbol>
+<symbol id="phn" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="tab" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+</svg>
+
+<!-- top bar + nav -->
+<style>
+.bar{background:var(--o);color:#140600;font:700 12.5px Plex;overflow:hidden;white-space:nowrap}
+.bar div{display:inline-flex;gap:34px;padding:9px 0;animation:mq 28s linear infinite}
+.bar span:before{content:"•";margin-left:34px;opacity:.5}
+@keyframes mq{to{transform:translateX(50%)}}
+header{position:sticky;top:0;z-index:20;background:#07070acc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.nav .logo img{height:16px;animation:lglow 3.2s ease-in-out infinite}
+@keyframes lglow{0%,100%{filter:drop-shadow(0 0 2px #ff5a1f66) drop-shadow(0 0 6px #ff5a1f33)}50%{filter:drop-shadow(0 0 5px #ff5a1fcc) drop-shadow(0 0 14px #ff5a1f88)}}
+.nav .side{display:flex;gap:6px;align-items:center;flex:1}
+.nav .side.l{justify-content:flex-end}
+.nb{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:#d6d1c9;position:relative}
+.nb:hover{background:#ffffff0d}
+.mnu path{stroke-dasharray:1;animation:mn1 2.8s ease-in-out infinite}
+.mnu path:nth-child(2){animation-name:mn2}
+.mnu path:nth-child(3){animation-name:mn3}
+@keyframes mn1{0%{stroke-dashoffset:1}15%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes mn2{0%,15%{stroke-dashoffset:1}30%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes mn3{0%,30%{stroke-dashoffset:1}45%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.snd[aria-pressed=false] .w{display:none}
+.snd[aria-pressed=true]{color:var(--o2)}
+.nb i{position:absolute;top:5px;left:5px;background:var(--o);color:#fff;font:700 10px Plex;font-style:normal;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.links{display:none;gap:26px;font:500 14.5px Plex;color:#cfcac2}
+.links a:hover{color:#fff}
+@media(min-width:900px){.links{display:flex}.menu{display:none!important}}
+.drawer{position:fixed;inset:0;z-index:50;background:#0007;display:flex}
+.drawer nav{width:min(300px,84vw);background:#0d0d1180;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);height:100%;padding:24px;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line)}
+.drawer nav .dlogo{margin-top:auto;height:16px;width:auto;align-self:center;padding-top:20px;box-sizing:content-box}
+.drawer nav a{padding:14px 4px;border-bottom:1px solid var(--line);font:800 20px Taj}
+.drawer nav a.gl{animation:glin .55s steps(1) var(--gd,0s) both}
+@keyframes glin{0%{opacity:0}15%{opacity:1;transform:translateX(-7px);text-shadow:2px 0 var(--o),-2px 0 #ffffff55}30%{opacity:.35;transform:translateX(5px)}45%{opacity:1;transform:translateX(-3px);text-shadow:-2px 0 var(--o)}65%{transform:translateX(2px);text-shadow:1px 0 var(--o2)}85%,100%{opacity:1;transform:none;text-shadow:none}}
+</style>
+<div class="bar" aria-label="مزايا المتجر"><div id="mq"></div></div>
+<header>
+ <div class="wrap nav">
+  <div class="side">
+   <button class="nb menu" id="openMenu" aria-label="القائمة"><svg class="ic mnu" viewBox="0 0 24 24"><path pathLength="1" d="M20 7H4"/><path pathLength="1" d="M20 12H4"/><path pathLength="1" d="M14 17H4"/></svg></button>
+   <nav class="links"><a href="#home">الرئيسية</a><a href="#product">المنتج</a><a href="#home" data-jump="features">المزايا</a><a href="#home" data-jump="offers">العروض</a></nav>
+  </div>
+  <a class="logo" href="#home" aria-label="Orange الرئيسية"><img src="img/logo.png" alt="ORANGE"></a>
+  <div class="side l">
+   <button class="nb snd" id="snd" aria-pressed="false" aria-label="الموسيقى"><svg class="ic"><use href="#spk"/></svg></button>
+   <a class="nb" id="acct" href="https://orange-sa.com/ar" aria-label="حسابي"><svg class="ic"><use href="#user"/></svg></a>
+   <a class="nb" href="#product" aria-label="السلة"><svg class="ic"><use href="#cart"/></svg><i id="cartN">0</i></a>
+  </div>
+ </div>
+</header>
+<div class="drawer" id="drawer" hidden><nav><a href="#home">الرئيسية</a><a href="#product">Mini Orange</a><a href="#home" data-jump="features">المزايا</a><a href="#home" data-jump="offers">العروض</a><a href="https://orange-sa.com/ar">متجر سلة</a><img class="dlogo" src="img/logo.png" alt="ORANGE"></nav></div>
+
+<main id="home" class="view">
+<!-- HANGTAG:start (احذف من هنا إلى HANGTAG:end لإزالة الكرت) -->
+<style>
+.hgw{position:relative;height:0;z-index:19}
+.hga{position:absolute;left:50%;top:0;width:0;height:0}
+.hg{--tw:60px;position:absolute;left:calc(50% - var(--tw)*.48);top:0;width:var(--tw);transform-origin:calc(var(--tw)*.48) 0;will-change:transform}
+.hg .st{display:block;margin:0 auto 0 calc(var(--tw)*.48 - 2px);width:4px;height:16px;background:repeating-linear-gradient(160deg,#c9a06a 0 2px,#8f6a3c 2px 4px);border-radius:1px}
+.hg .tg{position:relative;width:var(--tw);height:calc(var(--tw)*891/360);perspective:520px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;outline-offset:6px}
+.hg.dg .tg{cursor:grabbing}
+
+.hg .fl{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.hg .fl.f{transform:rotateY(180deg)}
+.hg .tg{filter:drop-shadow(0 0 .6px #ffffff66) drop-shadow(0 6px 14px #ff5a1f40)}
+.hg .fl img{position:absolute;inset:0;width:100%;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;pointer-events:none;-webkit-user-drag:none}
+.hg .fl img+img{transform:rotateY(180deg)}
+@media(max-width:899px){main#home .hero{padding-top:178px}}
+</style>
+<div class="hgw" aria-hidden="false"><div class="hga" id="hga"></div>
+ <div class="hg" id="hg"><i class="st"></i><div class="tg" id="tg" role="button" tabindex="0" aria-label="كرت Orange: اسحبه أو اضغط عليه لتقليبه"><div class="fl" id="fl"><img src="img/tag1.webp" alt="" draggable="false"><img src="img/tag2.webp" alt="" draggable="false"></div></div></div>
+</div>
+<script>
+(function(){
+ var hg=document.getElementById('hg'),tg=document.getElementById('tg'),fl=document.getElementById('fl'),pv=document.getElementById('hga');
+ if(!hg||!tg)return;
+ var th=0,om=0,run=false,last=0,drag=false,tgt=0,px=0,py=0,sx=0,sy=0,moved=0,t0=0,pt=0,pth=0;
+ 
+ var K=13,C=1.5,MAX=1.15,R=document.documentElement;
+ try{if(localStorage.getItem('orTheme')==='lt')R.classList.add('lt')}catch(_){}
+ function theme(){var l=R.classList.toggle('lt');try{localStorage.setItem('orTheme',l?'lt':'dk')}catch(_){}}
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function put(){hg.style.transform='rotate('+th+'rad)'}
+ function go(){if(!run){run=true;last=performance.now();requestAnimationFrame(step)}}
+ function step(now){
+  var dt=Math.min((now-last)/1000,1/30);last=now;
+  if(drag){
+   var d=tgt-th;th+=d*Math.min(1,dt*22);
+   
+   var v=(th-pth)/Math.max(dt,1e-3);om+=(v-om)*.35;pth=th;
+  }else{
+   var n=Math.max(1,Math.round(dt/.004)),h=dt/n;
+   for(var i=0;i<n;i++){om+=(-K*Math.sin(th)-C*om)*h;th+=om*h}
+  }
+  put();
+  if(!drag&&Math.abs(th)<.0012&&Math.abs(om)<.01){th=0;om=0;put();run=false;return}
+  requestAnimationFrame(step);
+ }
+ function ang(x,y){
+  var r=pv.getBoundingClientRect();
+  var dx=x-r.left,dy=Math.max(y-r.top,30);
+  return Math.max(-MAX,Math.min(MAX,-Math.atan2(dx,dy)));
+ }
+ tg.addEventListener('pointerdown',function(e){
+  drag=true;moved=0;sx=e.clientX;sy=e.clientY;t0=performance.now();
+  try{tg.setPointerCapture(e.pointerId)}catch(_){}
+  hg.classList.add('dg');pth=th;tgt=th;go();e.preventDefault();
+ });
+ tg.addEventListener('pointermove',function(e){
+  if(!drag)return;
+  moved=Math.max(moved,Math.hypot(e.clientX-sx,e.clientY-sy));
+  if(moved>5)tgt=ang(e.clientX,e.clientY);
+  
+ });
+ function up(e){
+  if(!drag)return;drag=false;hg.classList.remove('dg');
+  om=Math.max(-14,Math.min(14,om));
+  if(moved<6&&performance.now()-t0<450){fl.classList.toggle('f');theme();om+=(Math.random()<.5?-1:1)*1.4}
+  go();
+ }
+ tg.addEventListener('pointerup',up);
+ tg.addEventListener('pointercancel',up);
+ tg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.classList.toggle('f');theme();om+=1.6;go()}});
+ if(!reduce){setTimeout(function(){th=.55;om=0;go()},900)}
+})();
+</script>
+<!-- HANGTAG:end -->
+<!-- HERO -->
+<style>
+.hero{padding:34px 0 10px;position:relative}
+.hero .wrap{display:grid;gap:10px;align-items:center}
+.htxt{text-align:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font:500 13px Plex;color:var(--o2);border:1px solid #ff5a1f55;padding:6px 14px;border-radius:30px;background:#ff5a1f12}
+.devs{overflow:hidden;width:min(300px,100%);margin:14px auto 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.devs div{display:flex;width:max-content;animation:dv 14s linear infinite}
+.devs svg{width:24px;height:24px;box-sizing:content-box;padding:0 15px;color:#fff;opacity:.85}
+@keyframes dv{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(min-width:900px){.devs{margin:14px 0 0}}
+.dot{width:7px;height:7px;border-radius:5px;background:var(--o);box-shadow:0 0 10px var(--o)}
+.hero h1{font-weight:900;font-size:clamp(50px,9vw,92px);line-height:1.02;margin:18px 0 14px;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ffb37a,var(--o) 60%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.l{color:var(--mut);font-size:16.5px;max-width:420px;margin:0 auto}
+.stage{position:relative;height:clamp(340px,48vw,540px)}
+.glow{position:absolute;inset:8% 6%;background:radial-gradient(closest-side,#ff5a1f88,#ff5a1f22 55%,transparent);filter:blur(10px);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.7;transform:scale(1.05)}}
+.ring{position:absolute;left:50%;top:50%;width:min(86%,460px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid #ffffff14}
+.ring.b{width:min(64%,340px);border-color:#ff5a1f30}
+.stage img{position:absolute;width:min(78%,440px);left:50%;top:50%;translate:-50% -50%;rotate:-8deg;filter:drop-shadow(0 40px 40px #000);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.chip{position:absolute;background:#15151bd9;border:1px solid #ffffff1a;backdrop-filter:blur(8px);border-radius:14px;padding:9px 13px;font:500 12px Plex;color:#bdb8b0}
+.chip b{display:block;font:900 22px Taj;color:#fff;line-height:1.2}
+.chip b small{font-size:13px;color:var(--o2);margin-right:2px}
+.chip b.gx{animation:cgl .5s steps(1)}
+@keyframes cgl{0%{transform:translateX(-4px);text-shadow:2px 0 var(--o),-2px 0 #ffffff66}20%{transform:translateX(3px);text-shadow:-3px 0 var(--o),2px 0 #ffffff55;opacity:.6}40%{transform:translateX(-2px);text-shadow:2px 0 var(--o2);opacity:1}60%{transform:translateX(2px);text-shadow:-1px 0 var(--o)}80%,100%{transform:none;text-shadow:none}}
+.c1{top:8%;right:2%}.c2{bottom:14%;left:1%}.c3{bottom:4%;right:8%}
+.cta{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:6px;position:relative;z-index:2}
+.btn{height:56px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:800 17px Taj;padding:0 28px;transition:transform .15s,box-shadow .15s}
+.btn.p{background:linear-gradient(180deg,#ff6a2e,#f0480f);color:#fff;box-shadow:0 12px 30px #ff5a1f55,inset 0 1px 0 #ffffff55}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 16px 36px #ff5a1f77}
+.cta .btn{width:100%;max-width:420px}
+.price{display:flex;justify-content:center;gap:10px;align-items:baseline;font-size:13.5px;color:#8c877f;flex-wrap:wrap}
+.price b{font:900 28px Taj;color:#fff}.price s{color:#6b665f}
+.note{font-size:12px;color:#625e57;text-align:center;margin-top:4px}
+@media(min-width:900px){
+ .hero{padding:60px 0 30px}
+ .hero .wrap{grid-template-columns:1fr 1.1fr;grid-template-areas:"t s" "c s";gap:0 40px}
+ .htxt{grid-area:t;align-self:end}.stage{grid-area:s}.cta{grid-area:c;align-self:start;margin-top:26px}
+ .htxt{text-align:right}.hero p.l{margin:0}
+ .cta{align-items:flex-start}.price{justify-content:flex-start}.note{text-align:right}
+}
+</style>
+<section class="hero">
+ <div class="wrap">
+  <div class="htxt">
+   <div class="eyebrow"><span class="dot"></span>Mini Orange — شاحن جيب بقوة 20 واط</div>
+   <div class="devs" aria-label="يشتغل مع يد البلايستيشن واللابتوب والجوال والآيباد" role="img"><div id="devs"></div></div>
+   <h1>ارمِ أي سلك<br><em>عندك.</em></h1>
+   <p class="l">شاحن صغير بحجم كفّك، ركّبه بجوالك وكمّل يومك. بدون أسلاك، بدون تعقيد.</p>
+  </div>
+  <div class="cta">
+   <a class="btn p" href="#product" data-pick="0"><svg class="ic"><use href="#cart"/></svg>اطلبه الحين</a>
+   <div class="price"><b>79 ر.س</b><s>149 ر.س</s><span>• الدفع عند الاستلام متاح</span></div>
+  </div>
+  <div class="stage">
+   <div class="glow"></div><div class="ring"></div><div class="ring b"></div>
+   <img src="img/hero.webp" alt="شاحن Mini Orange الأبيض بمنفذ Type-C مدمج">
+   <div class="chip c1"><b>20<small>W</small></b>شحن سريع</div>
+   <div class="chip c2"><b>98<small>g</small></b>أخف من جوالك</div>
+   <div class="chip c3"><b>30<small>د</small></b>من 0 إلى 100%</div>
+  </div>
+ </div>
+</section>
+
+<!-- TRUST -->
+<style>
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:24px}
+.trust div{padding:16px 6px;text-align:center;font:500 12.5px Plex;color:#b4afa7;border-left:1px solid var(--line)}
+.trust div:last-child{border-left:0}
+.trust svg{color:var(--o2);margin:0 auto 6px;display:block}
+@media(min-width:900px){.trust div{font-size:14.5px;padding:22px}}
+</style>
+<div class="wrap"><div class="trust">
+ <div><svg class="ic"><use href="#shield"/></svg>ضمان سنتين</div>
+ <div><svg class="ic"><use href="#swap"/></svg>استبدال فوري</div>
+ <div><svg class="ic"><use href="#truck"/></svg>توصيل سريع</div>
+</div></div>
+
+<!-- FEATURES -->
+<style>
+.sec{padding:72px 0 0}
+.kick{font:700 13px Plex;color:var(--o2)}
+.sec h2{font-weight:900;font-size:clamp(34px,5vw,52px);line-height:1.08;margin:8px 0 10px}
+.sub{color:var(--mut);font-size:15.5px;max-width:520px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.bx{background:linear-gradient(160deg,#16161c,#0e0e12);border:1px solid #ffffff12;border-radius:24px;padding:20px;position:relative;overflow:hidden;min-height:160px;transition:border-color .2s}
+.bx:hover{border-color:#ff5a1f55}
+.bx .big{font:900 46px Taj;line-height:1}
+.bx .big small{font-size:16px;color:var(--o2);margin-right:3px}
+.bx .lb{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.5}
+.bx>svg{color:var(--o2);margin-bottom:14px}
+.bx.w{grid-column:span 2;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(120% 90% at 10% 10%,#ff5a1f40,transparent 60%),#101014}
+.bx.w img{position:absolute;width:230px;left:-10px;top:-14px;rotate:14deg}
+.bx.w .big{font-size:42px}
+.meter{height:6px;border-radius:6px;background:#ffffff12;margin-top:14px;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--o),#ffb37a)}
+@media(min-width:900px){
+ .bento{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .bx.w{grid-row:span 2;min-height:340px}
+ .bx.w img{width:300px}
+}
+.bx.w.studio{padding:0;min-height:0;display:block}
+.stu{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:56px 16px 4px;scroll-padding-inline:16px}
+.stu::-webkit-scrollbar{display:none}
+.stu .sl{flex:0 0 min(62%,250px);aspect-ratio:3/4;scroll-snap-align:start;display:grid;place-items:center;padding:16px;position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(70% 60% at 50% 55%,#ff5a1f40,transparent 70%),#0d0d11;border:1px solid var(--line)}
+.bx.w .stu .sl img{position:static;width:auto;max-width:82%;max-height:100%;rotate:-8deg;filter:drop-shadow(0 24px 24px #000)}
+.stu .sl.v{padding:0}
+.stu video{width:100%;height:100%;object-fit:cover;display:block}
+.studio .cap{position:relative;z-index:1;padding:16px 20px 20px;pointer-events:none}
+.sdots{position:absolute;top:24px;left:50%;translate:-50% 0;display:flex;justify-content:center;gap:6px;z-index:2}
+.sdots button{width:7px;height:7px;border-radius:4px;background:#ffffff40;transition:width .2s,background .2s}
+.sdots button[aria-current=true]{width:20px;background:var(--o)}
+.sa{position:absolute;top:10px;z-index:2;width:38px;height:38px;border-radius:19px;display:grid;place-items:center;background:#15151bcc;border:1px solid #ffffff1a;backdrop-filter:blur(8px);color:#fff}
+.sa .ic{width:18px;height:18px}
+.sa.nx{left:12px}.sa.pv{right:12px}.sa.ps{left:56px}
+.ps .i2,.ps[aria-pressed=true] .i1{display:none}.ps[aria-pressed=true] .i2{display:block}
+@media(min-width:900px){.bx.w.studio{min-height:0}}
+</style>
+<section class="sec" id="features"><div class="wrap">
+ <div class="kick">ليش Mini Orange؟</div>
+ <h2>صغير بالحجم،<br>كبير بالأداء.</h2>
+ <p class="sub">كل اللي تحتاجه عشان جوالك ما يطفي عليك، في قطعة وحدة تدخل جيبك.</p>
+ <div class="bento">
+  <div class="bx"><svg class="ic"><use href="#bolt"/></svg><div class="big">20<small>W</small></div><div class="lb">شحن سريع يرجّع لك يومك</div></div>
+  <div class="bx"><svg class="ic"><use href="#batt"/></svg><div class="big">5000<small>mAh</small></div><div class="lb">سعة تكفي يومك</div><div class="meter"><i></i></div></div>
+  <div class="bx"><svg class="ic"><use href="#scr"/></svg><div class="big" style="font-size:36px">LCD</div><div class="lb">شاشة تعرض لك نسبة الشحن بالضبط</div></div>
+  <div class="bx"><svg class="ic"><use href="#feather"/></svg><div class="big">98<small>g</small></div><div class="lb">خفيف لدرجة تنساه بجيبك</div></div>
+ </div>
+</div></section>
+
+<style>
+.cfs{overflow:hidden;padding-bottom:6px}
+.cf{direction:ltr;position:relative;height:calc(min(58vw,260px)*1.4 + 50px);margin-top:14px;perspective:1100px;perspective-origin:50% 40%;touch-action:pan-y;-webkit-user-select:none;user-select:none;outline-offset:-4px}
+.cf .cc{cursor:grab}
+.cf.dg .cc{cursor:grabbing}
+
+.cft{position:absolute;inset:0;transform-style:preserve-3d}
+.cc{--cw:min(58vw,260px);position:absolute;left:50%;top:5%;width:var(--cw);margin-left:calc(var(--cw)/-2);aspect-ratio:5/7;border-radius:26px;overflow:hidden;background:#0d0d11;border:1px solid #ffffff1f;will-change:transform,opacity;-webkit-box-reflect:below 10px linear-gradient(transparent 74%,#ffffff26);box-shadow:0 30px 60px #000a;transition:border-color .4s,box-shadow .4s}
+.cc.on{border-color:#ff7a4590;box-shadow:0 0 0 1px #ff5a1f66,0 0 70px #ff5a1f55,0 40px 80px #000c}
+.cc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cc .im{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(70% 55% at 50% 55%,#ff5a1f55,transparent 70%),#0d0d11;pointer-events:none}
+.cc .im img{width:86%;rotate:-8deg;filter:drop-shadow(0 24px 24px #000)}
+.cc:after{content:"";position:absolute;inset:0;background:#000;opacity:var(--sh,0);pointer-events:none;z-index:1}
+.cc .pb{position:absolute;bottom:14px;right:14px;width:46px;height:46px;border-radius:23px;background:#15151be6;border:1px solid #ffffff38;display:grid;place-items:center;z-index:2;opacity:0;transform:scale(.8);transition:opacity .35s,transform .35s;color:#fff}
+.cc.on .pb{opacity:1;transform:none}
+.cc .pb .ic{width:20px;height:20px;fill:currentColor;stroke:none;margin-left:2px}
+.cfc{position:relative;z-index:101;text-align:center;margin-top:0;display:flex;flex-direction:column;gap:4px;align-items:center}
+.cfc b{font:800 19px Taj;min-height:30px}
+.cfc b em{font-style:normal;color:var(--o2)}
+.cfc small{font:500 12.5px Plex;color:#7d7870}
+.vlb{position:fixed;inset:0;z-index:70;background:#000000e6;display:grid;place-items:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:lbf .3s ease}
+.vlb video{max-width:94vw;max-height:84vh;border-radius:22px;box-shadow:0 0 90px #ff5a1f40,0 0 0 1px #ff7a4566;animation:lbi .4s cubic-bezier(.2,.8,.2,1)}
+.vlb button{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;width:46px;height:46px;border-radius:23px;background:#15151bcc;border:1px solid #ffffff30;color:#fff;font-size:26px;line-height:1}
+@keyframes lbf{from{opacity:0}}
+@keyframes lbi{from{opacity:0;transform:scale(.86)}}
+</style>
+<!-- VIDEO GALLERY -->
+<section class="sec cfs" id="gallery"><div class="wrap">
+ <div class="kick">شاهد بنفسك</div>
+ <h2>شوفه<br>وهو يشتغل.</h2>
+ <p class="sub">اسحب واختر الفيديو اللي يعجبك، واضغط عليه يشتغل.</p>
+</div>
+<div class="cf" id="cf" role="group" aria-roledescription="carousel" aria-label="فيديوهات المنتج"><div class="cft" id="cft">
+ <div class="cc" data-t="شحن يد البلايستيشن بدون سلك" data-v="video/v1.mp4"><video src="video/v1.mp4" poster="video/v1.jpg" muted loop playsinline preload="metadata"></video><span class="pb"><svg class="ic"><use href="#play"/></svg></span></div>
+ <div class="cc" data-t="بحجم الكف، بقوة 20 واط"><div class="im"><img src="img/hero.webp" alt="شاحن Mini Orange"></div></div>
+ <div class="cc" data-t="منفذ Type-C مدمج وستاند"><div class="im"><img src="img/plug.webp" alt="منفذ Type-C المدمج والستاند"></div></div>
+ <div class="cc" data-t="حسّاس حرارة يفصل الطاقة تلقائيًا" data-v="video/v2.mp4"><video src="video/v2.mp4" poster="video/v2.jpg" muted loop playsinline preload="metadata"></video><span class="pb"><svg class="ic"><use href="#play"/></svg></span></div>
+ <div class="cc" data-t="العب ويدك تشحن" data-v="video/v3.mp4"><video src="video/v3.mp4" poster="video/v3.jpg" muted loop playsinline preload="metadata"></video><span class="pb"><svg class="ic"><use href="#play"/></svg></span></div>
+ <div class="cc" data-t="خفيف وثابت، ما يزعجك وانت تلعب" data-v="video/v4.mp4"><video src="video/v4.mp4" poster="video/v4.jpg" muted loop playsinline preload="metadata"></video><span class="pb"><svg class="ic"><use href="#play"/></svg></span></div>
+ <div class="cc" data-t="يشحن جوالك والشاشة توريك النسبة" data-v="video/v5.mp4"><video src="video/v5.mp4" poster="video/v5.jpg" muted loop playsinline preload="metadata"></video><span class="pb"><svg class="ic"><use href="#play"/></svg></span></div>
+</div></div>
+<div class="wrap"><div class="cfc"><b id="cfT"></b><small>اسحب أو اضغط على الفيديو</small></div></div>
+</section>
+<div class="vlb" id="lb" hidden role="dialog" aria-label="مشغل الفيديو"><video id="lbv" playsinline controls loop></video><button id="lbx" type="button" aria-label="إغلاق">×</button></div>
+
+<!-- GOODBYE LIST -->
+<style>
+.lines{margin-top:26px;border-top:1px solid var(--line)}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ln .t{font-weight:800;font-size:clamp(22px,3vw,30px)}
+.ln .t s{color:#5a564f;text-decoration-thickness:2px;text-decoration-color:var(--o)}
+.ln span{font-size:13px;color:#8a857d}
+@media(min-width:900px){.gb{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:end}}
+</style>
+<section class="sec"><div class="wrap gb">
+ <div><div class="kick">ودّع</div><h2>الأشياء اللي<br>ما راح تحتاجها.</h2></div>
+ <div class="lines">
+  <div class="ln"><div class="t"><s>الأسلاك</s></div><span>Type-C مدمج</span></div>
+  <div class="ln"><div class="t"><s>القلق من 5%</s></div><span>شحن 20 واط</span></div>
+  <div class="ln"><div class="t"><s>الباور الثقيل</s></div><span>98 جرام بس</span></div>
+  <div class="ln"><div class="t"><s>التخمين</s></div><span>شاشة LCD</span></div>
+ </div>
+</div></section>
+
+<!-- OFFER -->
+<style>
+.offer{margin-top:72px;border-radius:28px;padding:28px;background:linear-gradient(140deg,#ff6a2e,#d93a06);color:#fff;position:relative;overflow:hidden;min-height:300px}
+.offer h3{font-weight:900;font-size:clamp(28px,4vw,44px);line-height:1.15;position:relative;z-index:1}
+.offer p{font-size:14.5px;opacity:.9;margin:10px 0 20px;max-width:230px;position:relative;z-index:1}
+.offer .btn{background:#0a0a0c;color:#fff;height:50px;font-size:15px;position:relative;z-index:1}
+.offer img{position:absolute;width:210px;left:-30px;bottom:-30px;rotate:-20deg;filter:drop-shadow(0 20px 20px #0006)}
+.offer .tag{position:absolute;top:20px;left:20px;background:#fff;color:#d93a06;font:900 13px Taj;padding:6px 11px;border-radius:10px;z-index:1}
+@media(min-width:900px){.offer{padding:50px 56px}.offer img{width:360px;left:40px;bottom:-60px}.offer p{max-width:340px}}
+</style>
+<section id="offers"><div class="wrap"><div class="offer">
+ <div class="tag">وفّر أكثر</div>
+ <h3>اثنين؟<br>واحد لك وواحد<br>لغالي عليك.</h3>
+ <p>عرض الحبتين بسعر أقل، وتوصيل مجاني.</p>
+ <a class="btn" href="#product" data-pick="1">شوف العروض</a>
+ <img src="img/hero.webp" alt="">
+</div></div></section>
+
+<!-- REVIEWS -->
+<style>
+.rev{margin-top:24px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.rc{flex:0 0 min(280px,80%);scroll-snap-align:start;background:#121217;border:1px dashed #ffffff26;border-radius:20px;padding:18px}
+.stars{display:flex;gap:2px}.stars svg{width:15px;height:15px;fill:var(--o2);stroke:none}
+.rc p{font-size:14px;color:#8d887f;line-height:1.7;margin:10px 0}
+.rc small{font-size:12px;color:#625e57}
+.rev.mq{display:block;position:relative;overflow:hidden;scroll-snap-type:none;padding:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.rev.mq .rtk{display:flex;gap:12px;width:max-content;direction:ltr;will-change:transform}
+.rev.mq .rc{direction:rtl;flex:0 0 min(280px,72vw)}
+</style>
+<section class="sec"><div class="wrap">
+ <div class="kick">آراء العملاء</div>
+ <h2>وش قالوا عنه</h2>
+ <div class="rev" id="rev"></div>
+</div></section>
+
+<!-- FOOTER -->
+<style>
+footer{margin-top:80px;padding:40px 0 48px;border-top:1px solid var(--line);text-align:center}
+footer img{height:17px;margin:0 auto 14px}
+footer p{font-size:13px;color:#6d6860;line-height:1.8}
+.payt{font:700 12px Plex;color:#6d6860;margin-top:28px}
+.pay{display:flex;justify-content:center;gap:6px;margin:12px auto 0;flex-wrap:wrap;max-width:430px}
+.pay span{display:flex;align-items:center;justify-content:center;height:32px;padding:0 9px;background:#fff;border:1px solid #ffffff26;border-radius:9px;line-height:0;transition:transform .18s,border-color .2s,box-shadow .2s}
+.pay img{height:18px;width:auto;max-width:100%;display:block;margin:0}
+.pay span:hover{transform:translateY(-2px);border-color:#ff5a1f99;box-shadow:0 6px 16px #ff5a1f26}
+.lic{margin-top:24px;display:flex;justify-content:center}
+.flic{display:inline-flex;align-items:center;gap:10px;text-align:right;border:1px solid #ffffff16;background:linear-gradient(160deg,#0f1216,#0b0b0e);border-radius:14px;padding:9px 14px}
+.flic svg{width:26px;height:26px;flex:none}
+.flic b{display:block;font:800 12.5px Taj;color:#cfcac2}
+.flic em{display:block;font:700 11.5px Plex;font-style:normal;color:#7f8f9c;letter-spacing:.4px;margin-top:1px}
+html.lt .pay span{background:#fff;border-color:#0000001f}
+html.lt .pay span:hover{border-color:#ff5a1f99;box-shadow:0 6px 16px #ff5a1f1f}
+html.lt .flic{background:#fff;border-color:#0000001a}
+html.lt .flic b{color:#3a352f}
+html.lt .flic em{color:#6a645b}
+</style>
+<footer><div class="wrap">
+ <img src="img/logo.png" alt="ORANGE">
+ <p>شحن بلا حدود. صُمّم عشان يرافقك وين ما رحت.<br>متجر سعودي</p>
+ <div class="payt">طرق الدفع المتوفرة</div>
+ <div class="pay">
+  <span title="مدى"><img src="img/pay/mada.png" alt="مدى" loading="lazy"></span>
+  <span title="بطاقات الائتمان"><img src="img/pay/credit-card.png" alt="بطاقة بنكية Visa و Mastercard" loading="lazy"></span>
+  <span title="Apple Pay"><img src="img/pay/apple-pay.png" alt="Apple Pay" loading="lazy"></span>
+  <span title="Samsung Pay"><img src="img/pay/samsung-pay.png" alt="Samsung Pay" loading="lazy"></span>
+  <span title="STC Pay"><img src="img/pay/stc-pay.png" alt="STC Pay" loading="lazy"></span>
+  <span title="تابي"><img src="img/pay/tabby.png" alt="تابي" loading="lazy"></span>
+  <span title="تمارا"><img src="img/pay/tamara.png" alt="تمارا" loading="lazy"></span>
+  <span title="إمكان"><img src="img/pay/emkan.png" alt="إمكان" loading="lazy"></span>
+  <span title="محفظة المتجر"><img src="img/pay/wallet.png" alt="محفظة المتجر" loading="lazy"></span>
+  <span title="الدفع عند الاستلام"><img src="img/pay/cod.png" alt="الدفع عند الاستلام" loading="lazy"></span>
+ </div>
+ <div class="lic">
+  <span class="flic" aria-label="وثيقة العمل الحر رقم FL-461315925">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="flg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f9fd8"/><stop offset="1" stop-color="#37b3ab"/></linearGradient></defs><path d="M20 3.5l12.5 5.8v9.6c0 7.7-5.4 13.7-12.5 17.3C12.9 32.6 7.5 26.6 7.5 18.9V9.3z" fill="none" stroke="url(#flg)" stroke-width="2" stroke-linejoin="round"/><path d="M14.2 20.3l4.3 4.3 7.5-8.2" fill="none" stroke="url(#flg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span><b>وثيقة العمل الحر</b><em dir="ltr">FL-461315925</em></span>
+  </span>
+ </div>
+</div></footer>
+</main>
+
+<!-- ================= PRODUCT ================= -->
+<main id="product" class="view" hidden>
+<style>
+.pwrap{display:grid;gap:22px;padding-top:18px}
+.gal{height:min(420px,96vw);position:relative;border-radius:30px;background:radial-gradient(70% 60% at 50% 55%,#ff5a1f55,transparent 70%),#0f0f13;border:1px solid #ffffff10;overflow:hidden}
+.gal img{position:absolute;width:78%;max-width:420px;left:50%;top:50%;translate:-50% -50%;rotate:-8deg;filter:drop-shadow(0 30px 30px #000);transition:opacity .25s}
+.gal .badge{position:absolute;z-index:3;top:16px;right:16px;background:var(--o);color:#fff;font:800 12.5px Taj;padding:6px 12px;border-radius:10px}
+
+.gal img.gout{animation:gout .42s cubic-bezier(.5,0,.75,0) forwards}
+.gal img.gin{animation:gin .8s cubic-bezier(.2,.7,.2,1)}
+@keyframes gout{0%{opacity:1;clip-path:inset(0)}18%{opacity:1;clip-path:inset(0 0 0 0);transform:translateX(-6px);filter:drop-shadow(-6px 0 #ff5a1fcc) drop-shadow(6px 0 #ffffff99)}32%{opacity:.9;clip-path:inset(14% 0 52% 0);transform:translateX(10px);filter:drop-shadow(8px 0 #ff5a1fcc) drop-shadow(-6px 0 #ffffff88)}46%{opacity:.85;clip-path:inset(0);transform:translateX(-4px)}60%{opacity:.7;clip-path:inset(58% 0 12% 0);transform:translateX(-12px);filter:drop-shadow(-10px 0 #ff5a1faa) blur(1px)}74%{opacity:.5;clip-path:inset(0);transform:translateX(3px);filter:drop-shadow(4px 0 #ff5a1f88) blur(3px)}100%{opacity:0;clip-path:inset(0);transform:scale(1.04);filter:blur(12px)}}
+@keyframes gin{0%{opacity:0;clip-path:inset(0);transform:scale(.96);filter:blur(14px)}16%{opacity:.45;clip-path:inset(42% 0 30% 0);transform:translateX(14px);filter:drop-shadow(-8px 0 #ff5a1fcc) drop-shadow(8px 0 #ffffff99) blur(3px)}28%{opacity:.6;clip-path:inset(0);transform:translateX(-8px);filter:drop-shadow(7px 0 #ff5a1fbb) drop-shadow(-5px 0 #ffffff88) blur(1.5px)}40%{opacity:.75;clip-path:inset(6% 0 64% 0);transform:translateX(9px);filter:drop-shadow(-6px 0 #ff5a1fbb) brightness(1.3)}52%{opacity:.85;clip-path:inset(0);transform:translateX(-4px);filter:drop-shadow(4px 0 #ff5a1f99) drop-shadow(-3px 0 #ffffff66)}64%{opacity:.92;clip-path:inset(62% 0 8% 0);transform:translateX(5px)}78%{opacity:1;clip-path:inset(0);transform:translateX(-1px);filter:drop-shadow(-2px 0 #ff5a1f66) drop-shadow(0 30px 30px #000)}100%{opacity:1;clip-path:inset(0)}}
+.thumbs{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.th{width:64px;height:64px;border-radius:16px;background:#141418;border:1px solid #ffffff14;display:grid;place-items:center;overflow:hidden}
+.th img{width:52px}.th[aria-pressed=true]{border-color:var(--o);box-shadow:0 0 0 3px #ff5a1f30}
+.rating{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#8d887f}
+.pinfo h1{font-weight:900;font-size:clamp(30px,4vw,44px);line-height:1.12;margin:8px 0 8px}
+.pinfo .d{color:var(--mut);font-size:15px}
+.pp{display:flex;align-items:baseline;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pp b{font:900 36px Taj}.pp s{color:#6a655e;font-size:16px}
+.pp .sv{background:#ff5a1f22;color:var(--o2);font:700 12px Plex;padding:4px 9px;border-radius:8px}
+.lbl{font:700 14px Plex;color:#ddd;margin:24px 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lbl span{color:#7a756e;font-weight:500}
+.bund{display:flex;flex-direction:column;gap:10px}
+.bo{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #ffffff18;border-radius:18px;background:var(--card);position:relative;text-align:right;width:100%;transition:border-color .2s}
+.bo .rd{width:20px;height:20px;border-radius:10px;border:2px solid #555;flex:none;transition:border .15s}
+.bo[aria-checked=true]{border-color:var(--o);background:linear-gradient(90deg,#ff5a1f1c,var(--card))}
+.bo[aria-checked=true] .rd{border:6px solid var(--o)}
+.bo .nm{flex:1}.bo .nm b{font:800 17px Taj;display:block}.bo .nm small{font-size:12px;color:#8a857d}
+.bo .pr{text-align:left}.bo .pr b{font:900 19px Taj;display:block}.bo .pr s{font-size:12px;color:#625e57}
+.bo .pop{position:absolute;top:-10px;left:16px;background:var(--o);color:#fff;font:800 11px Taj;padding:3px 10px;border-radius:7px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.ft{background:var(--card);border:1px solid #ffffff10;border-radius:18px;padding:14px;display:flex;gap:10px;align-items:center}
+.ft svg{color:var(--o2)}
+.ft b{font:800 16px Taj;display:block}.ft small{font-size:11.5px;color:#86817a}
+.guar{margin-top:22px;border-radius:20px;padding:16px;background:linear-gradient(135deg,#1a120d,#111114);border:1px solid #ff5a1f40;display:flex;gap:14px;align-items:center}
+.guar .gi{width:48px;height:48px;border-radius:14px;background:var(--o);display:grid;place-items:center;color:#fff;flex:none}
+.guar b{font:800 16px Taj}.guar p{font-size:13px;color:#a19c94;margin-top:2px}
+.acc{margin-top:26px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{display:flex;justify-content:space-between;align-items:center;padding:18px 2px;font:700 15.5px Plex;cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary svg{color:#777;transition:rotate .2s}
+.acc details[open] summary svg{rotate:45deg}
+.acc .body{padding:0 2px 16px;color:var(--mut);font-size:14px}
+.sp{display:flex;justify-content:space-between;font-size:14px;padding:10px 0;color:var(--mut);border-bottom:1px dashed #ffffff10}
+.sp b{color:#eee;font:500 14px Plex}
+.buybar{position:sticky;bottom:0;z-index:15;margin-top:30px;background:#0b0b0ee6;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 0 max(16px,env(safe-area-inset-bottom))}
+.buybar .wrap{display:flex;gap:10px;align-items:center}
+.q{display:flex;align-items:center;border:1px solid #ffffff22;border-radius:14px;height:56px}
+.q button{width:42px;height:54px;font:800 20px Taj}
+.q span{min-width:22px;text-align:center;font:800 17px Taj}
+.buybar .btn{flex:1}
+.inst{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px;font:500 12px Plex;color:#a9a49c;text-align:center}
+.inst b{color:#f4f1ec;font:800 13px Taj}
+.inst .dot{width:4px;height:4px;border-radius:50%;background:#5b5750;flex:none}
+html.lt .inst{color:#6a655e}
+html.lt .inst b{color:#2a261f}
+html.lt .inst .dot{background:#c9c3b9}
+.toast{position:fixed;left:50%;bottom:96px;translate:-50% 0;background:#1b1b20;border:1px solid #ff5a1f66;color:#fff;padding:12px 18px;border-radius:14px;font:500 14px Plex;z-index:60;box-shadow:0 14px 30px #000a}
+@media(min-width:900px){
+ .pwrap{grid-template-columns:1.1fr 1fr;gap:48px;padding-top:40px;align-items:start}
+ .pgal{position:sticky;top:100px}
+ .gal{height:540px}
+}
+.gal img[src*="laptop"]{width:auto;max-width:none;height:100%;left:auto;right:0;top:0;translate:none;rotate:0deg;filter:none}
+.th img[src*="laptop"]{width:auto;height:100%;max-width:100%;object-fit:contain}
+.gal img[src*="pad"]{width:auto;max-width:88%;max-height:84%;rotate:0deg;filter:drop-shadow(0 30px 34px #000)}
+.th img[src*="pad"]{width:auto;height:80%;max-width:90%;object-fit:contain}
+</style>
+<div class="wrap pwrap">
+ <div class="pgal">
+  <div class="gal"><div class="badge">الأكثر مبيعًا</div><img id="mainImg" src="img/hero.webp" alt="شاحن Mini Orange"></div>
+  <div class="thumbs" id="thumbs">
+   <button class="th" aria-pressed="true" data-src="img/hero.webp" aria-label="الصورة الأمامية"><img src="img/hero.webp" alt=""></button>
+   <button class="th" aria-pressed="false" data-src="img/laptop.png" aria-label="الشاحن مركّب في لابتوب"><img src="img/laptop.png" alt=""></button>
+   <button class="th" aria-pressed="false" data-src="img/pad.png" aria-label="الشاحن مركّب في يد البلايستيشن"><img src="img/pad.png" alt=""></button>
+  </div>
+ </div>
+ <div class="pinfo">
+  <div class="rating"><div class="stars" id="st2"></div>تقييمات المتجر</div>
+  <h1>Mini Orange<br>شاحن الجيب 20 واط</h1>
+  <p class="d">أمان عالي، بدون تعقيد، بدون أسلاك. Type-C مدمج وشاشة LCD وسعة 5000mAh بوزن 98 جرام بس.</p>
+  <div class="pp"><b id="pNow">79 ر.س</b><s id="pWas">149 ر.س</s><span class="sv" id="pSave">وفّر 47%</span></div>
+
+  <div class="lbl">اختر العرض <span>التوصيل مجاني للحبتين وأكثر</span></div>
+  <div class="bund" role="radiogroup" aria-label="العروض" id="bund"></div>
+
+  <div class="feat">
+   <div class="ft"><svg class="ic"><use href="#bolt"/></svg><div><b>20 واط</b><small>شحن سريع</small></div></div>
+   <div class="ft"><svg class="ic"><use href="#batt"/></svg><div><b>5000mAh</b><small>تكفي يومك</small></div></div>
+   <div class="ft"><svg class="ic"><use href="#plug"/></svg><div><b>Type-C</b><small>مدمج بدون سلك</small></div></div>
+   <div class="ft"><svg class="ic"><use href="#scr"/></svg><div><b>شاشة LCD</b><small>نسبة الشحن</small></div></div>
+  </div>
+
+  <div class="guar"><div class="gi"><svg class="ic"><use href="#shield"/></svg></div><div><b>ضمان سنتين + استبدال فوري</b><p>لو صار فيه أي عطل نبدله لك فورًا، وتقدر ترجعه خلال يومين.</p></div></div>
+
+  <div class="acc">
+   <details open><summary>المواصفات<svg class="ic"><use href="#plus"/></svg></summary><div class="body">
+    <div class="sp">اسم المنتج<b>XBANKER</b></div>
+    <div class="sp">السعة<b>5000mAh</b></div>
+    <div class="sp">القدرة<b>20 واط</b></div>
+    <div class="sp">المنفذ<b>Type-C مدمج</b></div>
+    <div class="sp">الوزن<b>98 جرام</b></div>
+    <div class="sp">الشاشة<b>LCD رقمية</b></div>
+    <div class="sp">الشحن الكامل<b>30 دقيقة</b></div>
+   </div></details>
+   <details><summary>يتوافق مع جوالي؟<svg class="ic"><use href="#plus"/></svg></summary><div class="body">يشتغل مع أي جهاز منفذه Type-C: الجوال، يد البلايستيشن، اللابتوب، الأيباد، السماعات اللاسلكية وغيرها.</div></details>
+   <details><summary>الشحن والتوصيل<svg class="ic"><use href="#plus"/></svg></summary><div class="body">توصيل لكل مدن المملكة، والدفع عند الاستلام متاح.</div></details>
+   <details><summary>الضمان والاسترجاع<svg class="ic"><use href="#plus"/></svg></summary><div class="body">ضمان سنتين، واستبدال فوري لو صار أي عطل، واسترجاع خلال يومين.</div></details>
+  </div>
+ </div>
+</div>
+<div class="buybar"><div class="wrap">
+ <div class="q"><button id="qMinus" aria-label="إنقاص">−</button><span id="qN">1</span><button id="qPlus" aria-label="زيادة">+</button></div>
+ <button class="btn p" id="buy" type="button" style="border:0;cursor:pointer"><svg class="ic"><use href="#cart"/></svg><span id="buyT">أضف للسلة • 79 ر.س</span></button>
+</div>
+<div class="inst"><span>يتوفر التقسيط ابتداءً من</span><b dir="ltr" id="instM">4.99 SAR/شهر</b><span class="dot"></span><b>على ما يصل إلى 24 دفعة شهرية</b><span class="dot"></span><span>متوافق مع أحكام الشريعة</span></div>
+</div>
+</main>
+<audio id="bgm" src="audio/music.mp3" loop preload="auto"></audio>
+<div class="ov" id="ov" hidden><form class="sheet" id="of" novalidate>
+ <button class="x" type="button" id="oc" aria-label="إغلاق">×</button>
+ <h3>سلتك</h3>
+ <div class="sum"><span id="osT"></span><b id="osP"></b></div>
+ <button class="btn p" type="submit" id="opay"><span>ادفع الآن</span></button>
+ <button class="btn" type="button" id="oclr" style="margin-top:10px;background:none;border:1px solid #ffffff22;color:inherit"><span>تفريغ السلة</span></button>
+ <p class="note">الدفع يتم في صفحة متجرنا الآمنة: Apple Pay • مدى • تمارا • تابي • عند الاستلام</p>
+</form></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// marquee
+const perks=['ضمان سنتين','استبدال فوري','استرجاع خلال يومين','الدفع عند الاستلام'];
+$('#mq').innerHTML=Array(6).fill(perks).flat().map(t=>`<span>${t}</span>`).join('');
+$('#devs').innerHTML=Array(4).fill(['pad','lap','phn','tab'].map(i=>`<svg class="ic" aria-hidden="true"><use href="#${i}"/></svg>`).join('')).join('');
+// stars
+const star='<svg><use href="#star"/></svg>'.repeat(5);
+$('#st2').innerHTML=star;
+$('#rev').innerHTML=[1,2,3].map(i=>`<div class="rc"><div class="stars">${star}</div><p>${i===1?'هنا تظهر تقييمات عملائك الحقيقية من سلة.':'مكان تقييم عميل.'}</p><small>اسم العميل • مشتري موثّق</small></div>`).join('');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const rv=$('#rev'),set=rv.innerHTML;rv.classList.add('mq');rv.innerHTML=`<div class="rtk">${set.repeat(4)}</div>`;
+ const tk=rv.querySelector('.rtk'),cards=[...tk.children],per=3;let x=null,lt=performance.now(),on=true,hov=false;
+ new IntersectionObserver(e=>on=e[0].isIntersecting).observe(rv);
+ rv.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hov=true});rv.addEventListener('pointerleave',()=>hov=false);
+ const fr=t=>{const dt=Math.min(.05,(t-lt)/1000);lt=t;const W=rv.clientWidth;
+  if(on&&W){const sw=cards[per].offsetLeft-cards[0].offsetLeft;if(x===null)x=-sw;
+   
+   if(!hov)x+=40*dt;if(x>=0)x-=sw;tk.style.transform=`translateX(${x.toFixed(2)}px)`}
+  requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+// bundles (sample prices)
+const B=[{n:'حبة وحدة',s:'لك أنت',p:79,w:149},{n:'حبتين',s:'لك ولغالي عليك • توصيل مجاني',p:159,w:298,pop:'الأكثر طلبًا'},{n:'3 حبات',s:'للعائلة • أعلى توفير',p:219,w:447}];
+const INST=[4.99,8.97,13.46]; // قسط شهري لكل باقة (SAR/شهر)
+let pick=0,qty=1;
+const draw=()=>{
+ $('#bund').innerHTML=B.map((b,i)=>`<button class="bo" role="radio" aria-checked="${i===pick}" data-i="${i}">${b.pop?`<span class="pop">${b.pop}</span>`:''}<span class="rd"></span><span class="nm"><b>${b.n}</b><small>${b.s}</small></span><span class="pr"><b>${b.p} ر.س</b><s>${b.w} ر.س</s></span></button>`).join('');
+ const b=B[pick];
+ $('#pNow').textContent=b.p+' ر.س';$('#pWas').textContent=b.w+' ر.س';
+ $('#pSave').textContent='وفّر '+Math.round((1-b.p/b.w)*100)+'%';
+ $('#instM').textContent=INST[pick]+' SAR/شهر';
+ $('#qN').textContent=qty;$('#buyT').textContent='أضف للسلة • '+(b.p*qty)+' ر.س';
+};
+$('#bund').addEventListener('click',e=>{const t=e.target.closest('.bo');if(t){pick=+t.dataset.i;draw();}});
+$('#bund').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowDown'){pick=(pick+1)%3;draw();$('#bund .bo[aria-checked=true]').focus();e.preventDefault()}if(e.key==='ArrowRight'||e.key==='ArrowUp'){pick=(pick+2)%3;draw();$('#bund .bo[aria-checked=true]').focus();e.preventDefault()}});
+$('#qPlus').onclick=()=>{qty=Math.min(10,qty+1);draw()};
+$('#qMinus').onclick=()=>{qty=Math.max(1,qty-1);draw()};
+draw();
+// gallery
+{const m=$('#mainImg'),ths=[...document.querySelectorAll('.th')],calmG=matchMedia('(prefers-reduced-motion: reduce)').matches;let busy=false;
+ m.style.transition='none';m.classList.remove('gin','gout');
+ const sel=t=>ths.forEach(x=>x.setAttribute('aria-pressed',x===t));
+ const fb=f=>f&&f!=='none'?f:'drop-shadow(0 0 0 transparent)';
+ const swap=(t,dir)=>{if(busy)return;if(m.getAttribute('src')===t.dataset.src){sel(t);return}sel(t);
+  if(calmG||!m.animate){m.src=t.dataset.src;return}busy=true;
+  const f0=fb(getComputedStyle(m).filter);
+  const out=m.animate([{transform:'none',filter:`brightness(1) blur(0px) ${f0}`,opacity:1},
+   {transform:`translateX(${-42*dir}%) scale(.76) rotate(${-16*dir}deg)`,filter:'brightness(1.7) blur(14px) drop-shadow(0 0 34px #ff5a1f)',opacity:0}],{duration:380,easing:'cubic-bezier(.55,0,.75,.3)',fill:'forwards'});
+  out.onfinish=()=>{const nx=new Image();nx.src=t.dataset.src;(nx.decode?nx.decode():Promise.resolve()).catch(()=>{}).then(()=>{m.src=t.dataset.src;out.cancel();
+   const f1=fb(getComputedStyle(m).filter);
+   const inn=m.animate([{transform:`translateX(${42*dir}%) scale(.8) rotate(${12*dir}deg)`,filter:'brightness(2.1) blur(14px) drop-shadow(0 0 44px #ff5a1f)',opacity:0},
+    {offset:.55,transform:`translateX(${-3*dir}%) scale(1.05) rotate(${-2*dir}deg)`,filter:'brightness(1.25) blur(0px) drop-shadow(0 0 28px #ff7a45)',opacity:1},
+    {transform:'none',filter:`brightness(1) blur(0px) ${f1}`,opacity:1}],{duration:860,easing:'cubic-bezier(.2,.8,.2,1)'});
+   inn.onfinish=inn.oncancel=()=>busy=false;})}};
+ $('#thumbs').addEventListener('click',e=>{const t=e.target.closest('.th');if(!t)return;const i=ths.indexOf(t),c=ths.findIndex(x=>x.getAttribute('aria-pressed')==='true');swap(t,i>=c?1:-1)});
+ const g=m.parentElement;let gx=null;g.style.touchAction='pan-y';
+ g.addEventListener('pointerdown',e=>gx=e.clientX);
+ g.addEventListener('pointercancel',()=>gx=null);
+ g.addEventListener('pointerup',e=>{if(gx===null)return;const dx=e.clientX-gx;gx=null;if(Math.abs(dx)<40||ths.length<2)return;
+  const c=Math.max(0,ths.findIndex(x=>x.getAttribute('aria-pressed')==='true')),d=dx<0?1:-1;swap(ths[(c+d+ths.length)%ths.length],d)});}
+// routing
+let jump=null;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump],[data-pick]');if(!a)return;
+ if(a.dataset.jump)jump=a.dataset.jump; if(a.dataset.pick){pick=+a.dataset.pick;draw();}
+ $('#drawer').hidden=true;
+ if(location.hash===a.getAttribute('href')){route();e.preventDefault();}});
+const route=()=>{const v=location.hash==='#product'?'product':'home';
+ document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==v);
+ if(jump){const el=document.getElementById(jump);jump=null;if(el)el.scrollIntoView();}else window.scrollTo(0,0);
+ $('#drawer').hidden=true;};
+addEventListener('hashchange',route);route();
+// menu
+
+// background music: starts on the first gesture browsers allow, fades in; speaker button toggles
+const bgm=$('#bgm'),snd=$('#snd');let off=false,fade=null;
+const vol=v=>{bgm.volume=Math.max(0,Math.min(1,v))};
+const fadeTo=(to,ms,done)=>{clearInterval(fade);const from=bgm.volume,t0=performance.now();
+ fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);vol(from+(to-from)*k);if(k>=1){clearInterval(fade);done&&done()}},40)};
+const startM=()=>{if(off||!bgm.paused)return;vol(0);bgm.play().then(()=>{snd.setAttribute('aria-pressed','true');fadeTo(.45,2200);ev.forEach(x=>removeEventListener(x,startM,true))}).catch(()=>{})};
+const ev=['pointerdown','touchend','click','keydown','wheel','scroll','touchmove'];
+ev.forEach(x=>addEventListener(x,startM,{capture:true,passive:true}));
+startM();
+snd.onclick=e=>{e.stopPropagation();
+ if(!bgm.paused){off=true;snd.setAttribute('aria-pressed','false');fadeTo(0,500,()=>bgm.pause())}
+ else{off=false;vol(0);bgm.play().then(()=>{snd.setAttribute('aria-pressed','true');fadeTo(.45,1200)}).catch(()=>{})}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(!off&&snd.getAttribute('aria-pressed')==='true')bgm.play().catch(()=>{})});
+const GL='ابتجحدرسصطعفقكلمنهوي01<>/#%&*',rnd=()=>GL[Math.random()*GL.length|0];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const chipN=[...document.querySelectorAll('.chip b')].map(b=>({b,t:b.firstChild,o:b.firstChild.data}));
+if(!calm)setInterval(()=>chipN.forEach((c,i)=>setTimeout(()=>{c.b.classList.remove('gx');void c.b.offsetWidth;c.b.classList.add('gx');let f=0;const iv=setInterval(()=>{f++;c.t.data=f<9?c.o.replace(/\d/g,()=>Math.random()*10|0):c.o;if(f>=9)clearInterval(iv)},45)},i*120)),3000);
+const scr=(a,i)=>{const t=a.dataset.t||(a.dataset.t=a.textContent);clearTimeout(a._to);clearInterval(a._iv);
+ a.classList.remove('gl');void a.offsetWidth;a.style.setProperty('--gd',i*.08+'s');a.classList.add('gl');
+ a.textContent=t.replace(/\S/g,rnd);let f=0;const N=14;
+ a._to=setTimeout(()=>{a._iv=setInterval(()=>{f++;const k=f/N;a.textContent=[...t].map((c,j)=>c===' '||j<k*t.length?c:rnd()).join('');if(f>=N){clearInterval(a._iv);a.textContent=t}},40)},i*80)};
+$('#openMenu').onclick=()=>{$('#drawer').hidden=false;if(!calm)document.querySelectorAll('#drawer nav a').forEach(scr)};
+$('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')$('#drawer').hidden=true;});
+// account button visits the cart once on load
+const acct=$('#acct'),cartB=$('a.nb[href="#product"]');
+if(!calm&&acct.animate)setTimeout(()=>{const dx=cartB.getBoundingClientRect().left-acct.getBoundingClientRect().left;acct.style.zIndex=2;
+ acct.animate([{transform:'none'},{transform:`translateX(${dx}px)`,offset:.4},{transform:`translateX(${dx}px)`,offset:.6},{transform:'none'}],{duration:1800,easing:'ease-in-out'}).onfinish=()=>acct.style.zIndex=''},800);
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#drawer').hidden=true;ov.hidden=true}});
+const ov=$('#ov');
+// الشراء: التحويل لصفحة الدفع في سلة (الدفع الرسمي: Apple Pay، مدى، تمارا، تابي...) مع تمرير بيانات التتبع
+// رابط دفع لكل باقة — ضع روابط الباقات 2 و 3 هنا؛ الفارغ يرجع لرابط الحبة الواحدة
+const PAY='https://orange-sa.com/ar/payment/p1627582468';
+const PAY_BUNDLE=[PAY,'https://orange-sa.com/checkout-next/W4DzNORabe9Z1n8gAmMlYPW1NZ1m9adYBYevxJjEGy5BqXo7w3LV0r6k?lang=ar&&currency=SAR','https://orange-sa.com/checkout-next/Bg0G3jJw4WV28r9E5qexkQgkjAYGMYoaLLGQRzLd1NYZlOm7obay6AMK?lang=ar&&currency=SAR'];
+const KEY='orange_cart',tt=(n,d)=>{try{window.ttq&&ttq.track(n,d)}catch(_){}};
+const ld=()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(_){return null}};
+const sv=c=>{try{c?localStorage.setItem(KEY,JSON.stringify(c)):localStorage.removeItem(KEY)}catch(_){}};
+let cart=ld();
+const total=()=>cart?B[cart.pick].p*cart.qty:0;
+const paint=()=>{$('#cartN').textContent=cart?cart.qty:0};
+paint();
+const lines=()=>cart?'Mini Orange • '+B[cart.pick].n+' × '+cart.qty:'';
+const openCart=()=>{if(!cart){return false}$('#osT').textContent=lines();$('#osP').textContent=total()+' ر.س';ov.hidden=false;setTimeout(()=>$('#opay').focus(),50);return true};
+const toast=m=>{let t=$('#tst');if(!t){t=document.createElement('div');t.id='tst';t.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111116;color:#f4f1ec;border:1px solid #ff5a1f;border-radius:14px;padding:12px 18px;font:700 15px Taj;z-index:60;transition:opacity .3s';document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(t._o);t._o=setTimeout(()=>t.style.opacity=0,2200)};
+const goPay=()=>{const u=new URL(PAY_BUNDLE[cart?cart.pick:0]||PAY),q=new URLSearchParams(location.search);
+ q.forEach((v,k)=>{if(/^(utm_|ttclid|fbclid|gclid|sclid|ref)/i.test(k))u.searchParams.set(k,v)});
+ setTimeout(()=>{location.href=u.toString()},250)};
+$('#buy').onclick=()=>{cart={pick,qty};sv(cart);paint();tt('AddToCart',{content_id:'1627582468',content_name:'Mini Orange',quantity:qty,value:total(),currency:'SAR'});toast('تمت الإضافة للسلة ✓')};
+document.querySelector('a.nb[href="#product"]').addEventListener('click',e=>{if(cart){e.preventDefault();openCart()}});
+$('#oclr').onclick=()=>{cart=null;sv(null);paint();ov.hidden=true};
+$('#of').addEventListener('submit',e=>{e.preventDefault();if(!cart)return;
+ tt('InitiateCheckout',{content_id:'1627582468',quantity:cart.qty,value:total(),currency:'SAR'});
+ goPay()});
+$('#oc').onclick=()=>ov.hidden=true;
+ov.addEventListener('click',e=>{if(e.target===ov)ov.hidden=true});
+
+// 3D video coverflow: endless drift, drag with inertia, tap to play
+{const cf=$('#cf'),tr=$('#cft'),cs=[...tr.children],n=cs.length,cT=$('#cfT'),lb=$('#lb'),lbv=$('#lbv');
+ const SPEED=.2,calmM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let pos=0,vel=0,drag=false,sx=0,sp=0,moved=0,lastT=performance.now(),idle=0,target=null,lx=0,lt2=0,cur=-1,vcur=-1,vis=true,lbOpen=false,wasM=false;
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(!vis)cs.forEach(c=>{const v=c.querySelector('video');v&&v.pause()});cur=vcur=-1}).observe(cf);
+ const W=()=>cs[0].offsetWidth,wrap=d=>((d+n/2)%n+n)%n-n/2,stepPx=()=>W()*.7;
+ const layout=()=>{const w=W();let best=0,bd=9;
+  cs.forEach((c,i)=>{const d=wrap(i-pos),a=Math.abs(d),s=Math.sign(d),a1=Math.min(a,1),a2=Math.max(a-1,0);
+   c.style.transform=`translate3d(${s*(a1*w*.7+a2*w*.3)}px,0,${70-210*a1-90*a2}px) rotateY(${-s*(a1*42+a2*8)}deg)`;
+   c.style.zIndex=100-Math.round(a*10);c.style.setProperty('--sh',(a1*.62).toFixed(3));
+   c.style.opacity=a>2.4?0:(1-a2*.45).toFixed(3);c.style.pointerEvents=a>2.4?'none':'';c.classList.toggle('on',a<.5);
+   if(a<bd){bd=a;best=i}});
+  if(best!==cur&&vis){cur=best;const t=cs[best].dataset.t,k=['بدون سلك','حسّاس حرارة'].find(x=>t.includes(x))||'',j=k?t.indexOf(k):-1;cT.textContent='';if(j<0)cT.textContent=t;else{const m=document.createElement('em');m.textContent=k;cT.append(t.slice(0,j),m,t.slice(j+k.length))}}
+  if(vis&&!drag&&target===null&&best!==vcur){vcur=best;cs.forEach((c,i)=>{const v=c.querySelector('video');if(v){i===best?v.play().catch(()=>{}):v.pause()}})}};
+ const frame=t=>{const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+  if(vis&&!drag){
+   if(target!==null){const d=target-pos;vel+=(90*d-19*vel)*dt;pos+=vel*dt;if(Math.abs(target-pos)<.002&&Math.abs(vel)<.02){pos=target;target=null;vel=0;idle=3}}
+   else if(idle>0)idle-=dt;
+   else if(!calmM&&!lbOpen)pos+=SPEED*dt;
+   if(pos>=n){pos-=n;if(target!==null)target-=n}else if(pos<0){pos+=n;if(target!==null)target+=n}}
+  if(vis)layout();requestAnimationFrame(frame)};
+ cf.addEventListener('pointerdown',e=>{if(!e.target.closest('.cc'))return;drag=true;sx=lx=e.clientX;sp=pos;moved=0;vel=0;target=null;lt2=e.timeStamp;cf.setPointerCapture(e.pointerId);cf.classList.add('dg')});
+ cf.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));pos=sp-dx/stepPx();
+  const dtm=(e.timeStamp-lt2)/1000;if(dtm>.008){vel=.6*vel+.4*(-(e.clientX-lx)/stepPx())/dtm;lx=e.clientX;lt2=e.timeStamp}});
+ const up=e=>{if(!drag)return;drag=false;cf.classList.remove('dg');
+  if(moved<8&&e.type==='pointerup'){vel=0;tap(e);return}
+  if(e.timeStamp-lt2>90)vel=0;
+  vel=Math.max(-8,Math.min(8,vel));target=Math.round(pos+vel*.28)};
+ cf.addEventListener('pointerup',up);cf.addEventListener('pointercancel',up);
+ const tap=e=>{const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cc');if(!c)return;const i=cs.indexOf(c),d=wrap(i-pos);
+  if(Math.abs(d)<.5){c.dataset.v&&openV(c)}else{target=pos+d}};
+ const openV=c=>{lbv.src=c.dataset.v;lbv.poster=c.querySelector('video')?.poster||'';lb.hidden=false;lbOpen=true;lbv.play().catch(()=>{});
+  wasM=!!c.dataset.snd&&!bgm.paused;if(wasM)fadeTo(0,300,()=>bgm.pause())};
+ const closeV=()=>{if(lb.hidden)return;lbv.pause();lbv.removeAttribute('src');lbv.load();lb.hidden=true;lbOpen=false;idle=1.5;
+  if(wasM&&!off){wasM=false;vol(0);bgm.play().then(()=>fadeTo(.45,900)).catch(()=>{})}};
+ $('#lbx').onclick=closeV;lb.addEventListener('click',e=>{if(e.target===lb)closeV()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
+ cf.tabIndex=0;cf.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){target=Math.round(pos)+1;e.preventDefault()}if(e.key==='ArrowRight'){target=Math.round(pos)-1;e.preventDefault()}if((e.key==='Enter'||e.key===' ')&&cs[((Math.round(pos)%n)+n)%n]?.dataset.v){openV(cs[((Math.round(pos)%n)+n)%n]);e.preventDefault()}});
+ layout();requestAnimationFrame(frame)}
+// scroll reveal
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ const sel='.htxt>*,.cta>*,.chip,.trust div,.sec .kick,.sec h2,.sub,.bx,.ln,.offer .tag,.offer h3,.offer p,.offer .btn,footer .wrap>*,.pinfo>*:not(.feat):not(.acc),.ft,.acc details';
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.add('in');
+  setTimeout(()=>{t.classList.remove('rv','in');t.style.removeProperty('--d')},1100+parseFloat(t.style.getPropertyValue('--d')||0)*1000)}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll(sel).forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.matches(sel));
+  el.style.setProperty('--d',Math.min(sib.indexOf(el),6)*.09+'s');el.classList.add('rv');io.observe(el)});
+}
+}
+</script>
+</body>
+</html>
