@@ -24,17 +24,19 @@ Primary button: `.btn.p` (gradient #ff6a2e -> #f0480f, radius 16px, height 56px)
 ## Current buy flow (index.html, search for `const PAY`)
 1. User picks a bundle (1/2/3 units) and presses add -> cart saved in localStorage (`orange_cart`).
 2. The cart sheet shows the order summary and one button: `ادفع الآن`. No phone field, no signup, no form post.
-3. Pressing it fires the TikTok `InitiateCheckout` event, then redirects straight to the Salla payment link
-   `https://orange-sa.com/ar/payment/p1627582468` (utm_/ttclid/fbclid/gclid/sclid/ref params are carried over).
-   Salla opens its own checkout (shipping step) — no product page, no page "flash".
-   A payment link per bundle is supported via `PAY_BUNDLE` (index 0/1/2 = 1/2/3 units); empty entries fall
-   back to the single-unit link. Paste the 2-unit and 3-unit Salla payment links there when they exist.
+3. Pressing it fires the TikTok `InitiateCheckout` event, then redirects straight to the bundle's Salla checkout
+   link (utm_/ttclid/fbclid/gclid/sclid/ref params are carried over). Salla opens its own checkout (shipping
+   step) — no product page, no page "flash".
+   Links live in `PAY` (single unit, also the fallback) and `PAY_BUNDLE` (index 0/1/2 = 1/2/3 units) in index.html.
+   Special case: quantity on the single-unit bundle follows the offer prices (1→99, 2→149, 3→199, 4→298,
+   5→397, 6→398, 7→497, 8→596, 9→597, 10→696) and each quantity routes to its own checkout link
+   (`PAY_QTY`, index 0..9; the first three reuse `PAY_BUNDLE`, index 3 is `PAY4`).
 There is NO REST API call and no server code in this site. Leads are no longer collected (the Netlify `lead` form was removed with the phone step).
 
 ## Plans / options note
 Under the add-to-cart button (`.buybar`), a muted line (`.inst`) reads:
-`يتوفر التقسيط ابتداءً من X SAR/شهر • على ما يصل إلى 24 دفعة شهرية • متوافق مع أحكام الشريعة`.
-`X` changes with the selected bundle via the `INST` array in `index.html` (currently 4.99 / 8.97 / 13.46).
+`يتوفر التقسيط ابتداءً من X SAR/شهر • حتى 4 أشهر • متوافق مع الشريعة الإسلامية`.
+`X` changes with the selected bundle via the `INST` array in `index.html` (currently 24.75 / 39.96 / 52.60).
 
 ## Tracking
 TikTok Pixel `D5SARARC77U2HKOKSEDG` (head). Events: AddToCart, InitiateCheckout.
@@ -50,12 +52,12 @@ TikTok Pixel `D5SARARC77U2HKOKSEDG` (head). Events: AddToCart, InitiateCheckout.
   data). It is an inline SVG shield in `.lic`/`.flic` — swap in the official badge image if the platform gives one.
 
 ## Buy flow status
-Done: the buy button now goes straight to the Salla payment link (`/ar/payment/p1627582468`), which opens
+Done: the buy button goes straight to the selected bundle's Salla checkout link (checkout-next), which opens
 Salla's own checkout with no product page and no flash. No server code needed.
 
 Per-bundle links: the payment link is per bundle (`PAY_BUNDLE` in index.html) — all three (1/2/3 units) are
 configured. The "prices are demo only" footer note was removed.
 
 ## Known TODOs
-- Prices/bundles shown in the site (79 / 159 / 219 SAR) must match Salla (product price now 79).
+- Prices/bundles shown in the site (99 / 149 / 199 SAR) must match Salla.
 - Product spec: 20 W, 5000 mAh, 98 g, Type-C, LCD, 2-year warranty.
