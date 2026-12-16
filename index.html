@@ -735,15 +735,7 @@ const ov=$('#ov');
 // الشراء: التحويل لصفحة الدفع في سلة (الدفع الرسمي: Apple Pay، مدى، تمارا، تابي...) مع تمرير بيانات التتبع
 // رابط دفع لكل باقة — ضع روابط الباقات 2 و 3 هنا؛ الفارغ يرجع لرابط الحبة الواحدة
 const PAY='https://orange-sa.com/ar/payment/p675834151';
-const PAY_BUNDLE=[PAY,'https://orange-sa.com/checkout-next/AJkorXOnl92B05eNbR78EPmxk03ZRe7g5MyQ3V46yYDLZajKmWzMd1xq?lang=ar&&currency=SAR','https://orange-sa.com/checkout-next/AJkorXOnl92B05eNbR78EPmxk0WbNx2bAkWQ3V46yYDLZajKmWzMd1xq?lang=ar&&currency=SAR'];
-const PAY4='https://orange-sa.com/checkout-next/nLoJANdw9lzeg85Waqx4EP1x6arl0R6dlM9QbG0Z6BmykYjK2MVOrX7R?lang=ar&&currency=SAR'; // 4 حبات
-const PAY_QTY=[PAY,PAY_BUNDLE[1],PAY_BUNDLE[2],PAY4,
-'https://orange-sa.com/checkout-next/G3mWMKwNER1O8gbBAa67yPX5GJV7z2Wk2x7pxzq5eVdYlrLkJjnD9420?lang=ar&&currency=SAR',
-'https://orange-sa.com/checkout-next/g906oyYVGDLnzAXmbKe54v3BNg6GdoL4XN1pqWljRNBxa231rMdOEk8Z?lang=ar&&currency=SAR',
-'https://orange-sa.com/checkout-next/X0K1bryZ859nqR4xkjVaLvLm3Xx9rjAlJk6QDBW3gMANJm6w2leOE7oY?lang=ar&&currency=SAR',
-'https://orange-sa.com/checkout-next/G3mWMKwNER1O8gbBAa67yPX5GJVeqmD0NzMpxzq5eVdYlrLkJjnD9420?lang=ar&&currency=SAR',
-'https://orange-sa.com/checkout-next/g906oyYVGDLnzAXmbKe54v3BNg6V751KVYopqWljRNBxa231rMdOEk8Z?lang=ar&&currency=SAR',
-'https://orange-sa.com/checkout-next/gGeXKqx34nEByz081DJZVQa5r3l9yAWzW5VQRmarwA92YoOkb5Mldj6W?lang=ar&&currency=SAR']; // رابط لكل كمية 1..10
+const PAY_QTY=Array.from({length:10},(_,i)=>PAY+'?quantity='+(i+1)); // رابط المنتج + الكمية: سلة جديدة لكل زيارة
 const KEY='orange_cart',tt=(n,d)=>{try{window.ttq&&ttq.track(n,d)}catch(_){}try{window.gtag&&gtag('event',n==='AddToCart'?'add_to_cart':n==='InitiateCheckout'?'begin_checkout':n,{currency:d&&d.currency,value:d&&d.value,items:[{item_id:'675834151',item_name:'Mini Orange',quantity:d&&d.quantity}]})}catch(_){}};
 const ld=()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(_){return null}};
 const sv=c=>{try{c?localStorage.setItem(KEY,JSON.stringify(c)):localStorage.removeItem(KEY)}catch(_){}};
