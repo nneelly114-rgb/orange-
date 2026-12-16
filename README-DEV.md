@@ -22,15 +22,13 @@ Fonts: Taj (Tajawal 800/900) for headings and buttons, Plex (IBM Plex Sans Arabi
 Primary button: `.btn.p` (gradient #ff6a2e -> #f0480f, radius 16px, height 56px).
 
 ## Current buy flow (index.html, search for `const PAY`)
-1. User picks a bundle (1/2/3 units) and presses add -> cart saved in localStorage (`orange_cart`).
+1. User picks a bundle (1/2/3 units), can raise the quantity with `+` (switching bundles resets quantity to 1) and presses add -> the cart is saved in localStorage (`orange_cart`) as a total unit count (`{u}`); adding again accumulates units (max 10). Old `{pick,qty}` carts are migrated on load.
 2. The cart sheet shows the order summary and one button: `ادفع الآن`. No phone field, no signup, no form post.
-3. Pressing it fires the TikTok `InitiateCheckout` event, then redirects straight to the bundle's Salla checkout
-   link (utm_/ttclid/fbclid/gclid/sclid/ref params are carried over). Salla opens its own checkout (shipping
-   step) — no product page, no page "flash".
-   Links live in `PAY` (single unit, also the fallback) and `PAY_BUNDLE` (index 0/1/2 = 1/2/3 units) in index.html.
-   Special case: quantity on the single-unit bundle follows the offer prices (1→99, 2→149, 3→199, 4→298,
-   5→397, 6→398, 7→497, 8→596, 9→597, 10→696) and each quantity routes to its own checkout link
-   (`PAY_QTY`, index 0..9; the first three reuse `PAY_BUNDLE`, index 3 is `PAY4`).
+3. Pressing it fires the TikTok `InitiateCheckout` event, then redirects straight to the Salla checkout
+   link matching the unit count (utm_/ttclid/fbclid/gclid/sclid/ref params are carried over). Salla opens its
+   own checkout (shipping step) — no product page, no page "flash".
+   Price and link depend only on total units (1..10): `OFFER` = 99, 149, 199, 298, 397, 398, 497, 596, 597, 696
+   and `PAY_QTY` holds the matching checkout link per unit count (`PAY` is index 0 / the fallback).
 There is NO REST API call and no server code in this site. Leads are no longer collected (the Netlify `lead` form was removed with the phone step).
 
 ## Plans / options note

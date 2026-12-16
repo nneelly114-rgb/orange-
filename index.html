@@ -578,7 +578,7 @@ html.lt .inst .dot{background:#c9c3b9}
   <p class="d">أمان عالي، بدون تعقيد، بدون أسلاك. Type-C مدمج وشاشة LCD وسعة 5000mAh بوزن 98 جرام بس.</p>
   <div class="pp"><b id="pNow">99 ر.س</b><s id="pWas">149 ر.س</s><span class="sv" id="pSave">وفّر 34%</span></div>
 
-  <div class="lbl">اختر العرض <span>التوصيل مجاني للحبتين وأكثر</span></div>
+  <div class="lbl">اختر العرض</div>
   <div class="bund" role="radiogroup" aria-label="العروض" id="bund"></div>
 
   <div class="feat">
@@ -644,10 +644,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const rv=$('#rev'),s
    if(!hov)x+=40*dt;if(x>=0)x-=sw;tk.style.transform=`translateX(${x.toFixed(2)}px)`}
   requestAnimationFrame(fr)};requestAnimationFrame(fr)}
 // bundles (sample prices)
-const B=[{n:'حبة وحدة',s:'لك أنت • شامل التوصيل',p:99,w:149},{n:'حبتين',s:'لك ولغالي عليك • توصيل مجاني',p:149,w:298,pop:'الأكثر طلبًا'},{n:'3 حبات',s:'للعائلة • أعلى توفير',p:199,w:447}];
+const B=[{n:'حبة وحدة',s:'لك أنت • شامل التوصيل',p:99,w:149,u:1},{n:'حبتين',s:'لك ولغالي عليك • توصيل مجاني',p:149,w:298,pop:'الأكثر طلبًا',u:2},{n:'3 حبات',s:'للعائلة • أعلى توفير',p:199,w:447,u:3}];
 const INST=[24.75,39.96,52.60]; // قسط شهري لكل باقة (SAR/شهر)
 const OFFER=[99,149,199,298,397,398,497,596,597,696]; // سعر 1..10 حبات من الحبة الواحدة
-const priceOf=(p,q)=>p===0?OFFER[Math.min(Math.max(q,1),OFFER.length)-1]:B[p].p*q;
+const priceOf=(p,q)=>OFFER[Math.min(10,B[p].u*q)-1]; // السعر حسب مجموع الحبات (بحد أقصى 10)
 let pick=0,qty=1;
 const draw=()=>{
  $('#bund').innerHTML=B.map((b,i)=>`<button class="bo" role="radio" aria-checked="${i===pick}" data-i="${i}">${b.pop?`<span class="pop">${b.pop}</span>`:''}<span class="rd"></span><span class="nm"><b>${b.n}</b><small>${b.s}</small></span><span class="pr"><b>${b.p} ر.س</b><s>${b.w} ر.س</s></span></button>`).join('');
@@ -657,9 +657,9 @@ const draw=()=>{
  const im=INST[pick];$('.inst').style.display=im==null?'none':'flex';if(im!=null)$('#instM').textContent=im.toFixed(2)+' SAR/شهر';
  $('#qN').textContent=qty;$('#buyT').textContent='أضف للسلة • '+priceOf(pick,qty)+' ر.س';
 };
-$('#bund').addEventListener('click',e=>{const t=e.target.closest('.bo');if(t){pick=+t.dataset.i;draw();}});
-$('#bund').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowDown'){pick=(pick+1)%B.length;draw();$('#bund .bo[aria-checked=true]').focus();e.preventDefault()}if(e.key==='ArrowRight'||e.key==='ArrowUp'){pick=(pick+2)%B.length;draw();$('#bund .bo[aria-checked=true]').focus();e.preventDefault()}});
-$('#qPlus').onclick=()=>{qty=Math.min(10,qty+1);draw()};
+$('#bund').addEventListener('click',e=>{const t=e.target.closest('.bo');if(t){const np=+t.dataset.i;if(np!==pick)qty=1;pick=np;draw();}});
+$('#bund').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowDown'){pick=(pick+1)%B.length;qty=1;draw();$('#bund .bo[aria-checked=true]').focus();e.preventDefault()}if(e.key==='ArrowRight'||e.key==='ArrowUp'){pick=(pick+2)%B.length;qty=1;draw();$('#bund .bo[aria-checked=true]').focus();e.preventDefault()}});
+$('#qPlus').onclick=()=>{qty=Math.min(Math.floor(10/B[pick].u),qty+1);draw()};
 $('#qMinus').onclick=()=>{qty=Math.max(1,qty-1);draw()};
 draw();
 // gallery
@@ -687,7 +687,7 @@ draw();
 // routing
 let jump=null;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-jump],[data-pick]');if(!a)return;
- if(a.dataset.jump)jump=a.dataset.jump; if(a.dataset.pick){pick=+a.dataset.pick;draw();}
+ if(a.dataset.jump)jump=a.dataset.jump; if(a.dataset.pick){const np=+a.dataset.pick;if(np!==pick)qty=1;pick=np;draw();}
  $('#drawer').hidden=true;
  if(location.hash===a.getAttribute('href')){route();e.preventDefault();}});
 const route=()=>{const v=location.hash==='#product'?'product':'home';
@@ -742,21 +742,23 @@ const KEY='orange_cart',tt=(n,d)=>{try{window.ttq&&ttq.track(n,d)}catch(_){}};
 const ld=()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(_){return null}};
 const sv=c=>{try{c?localStorage.setItem(KEY,JSON.stringify(c)):localStorage.removeItem(KEY)}catch(_){}};
 let cart=ld();
-const total=()=>cart?priceOf(cart.pick,cart.qty):0;
-const paint=()=>{$('#cartN').textContent=cart?cart.qty:0};
+if(cart&&cart.pick!=null)cart={u:Math.min(10,B[cart.pick].u*cart.qty)}; // ترحيل السلة القديمة
+const cartU=()=>cart?Math.min(10,cart.u):0;
+const total=()=>cart?OFFER[cartU()-1]:0;
+const paint=()=>{$('#cartN').textContent=cartU()};
 paint();
-const lines=()=>cart?'Mini Orange • '+B[cart.pick].n+' × '+cart.qty:'';
+const unitsTxt=u=>u===1?'حبة واحدة':u===2?'حبتين':u+' حبات';
+const lines=()=>cart?'Mini Orange • '+unitsTxt(cartU()):'';
 const openCart=()=>{if(!cart){return false}$('#osT').textContent=lines();$('#osP').textContent=total()+' ر.س';ov.hidden=false;setTimeout(()=>$('#opay').focus(),50);return true};
 const toast=m=>{let t=$('#tst');if(!t){t=document.createElement('div');t.id='tst';t.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111116;color:#f4f1ec;border:1px solid #ff5a1f;border-radius:14px;padding:12px 18px;font:700 15px Taj;z-index:60;transition:opacity .3s';document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(t._o);t._o=setTimeout(()=>t.style.opacity=0,2200)};
-const linkFor=c=>!c?PAY:c.pick===0?(PAY_QTY[c.qty-1]||PAY):(PAY_BUNDLE[c.pick]||PAY);
-const goPay=()=>{const u=new URL(linkFor(cart)),q=new URLSearchParams(location.search);
+const goPay=()=>{const u=new URL(PAY_QTY[cartU()-1]||PAY),q=new URLSearchParams(location.search);
  q.forEach((v,k)=>{if(/^(utm_|ttclid|fbclid|gclid|sclid|ref)/i.test(k))u.searchParams.set(k,v)});
  setTimeout(()=>{location.href=u.toString()},250)};
-$('#buy').onclick=()=>{cart={pick,qty};sv(cart);paint();tt('AddToCart',{content_id:'1627582468',content_name:'Mini Orange',quantity:qty,value:total(),currency:'SAR'});toast('تمت الإضافة للسلة ✓')};
+$('#buy').onclick=()=>{const add=B[pick].u*qty,before=cartU();cart={u:Math.min(10,before+add)};sv(cart);paint();tt('AddToCart',{content_id:'1627582468',content_name:'Mini Orange',quantity:add,value:total(),currency:'SAR'});toast(cartU()===before?'وصلت للحد الأقصى 10 حبات':'تمت الإضافة للسلة ✓')};
 document.querySelector('a.nb[href="#product"]').addEventListener('click',e=>{if(cart){e.preventDefault();openCart()}});
 $('#oclr').onclick=()=>{cart=null;sv(null);paint();ov.hidden=true};
 $('#of').addEventListener('submit',e=>{e.preventDefault();if(!cart)return;
- tt('InitiateCheckout',{content_id:'1627582468',quantity:cart.qty,value:total(),currency:'SAR'});
+ tt('InitiateCheckout',{content_id:'1627582468',quantity:cartU(),value:total(),currency:'SAR'});
  goPay()});
 $('#oc').onclick=()=>ov.hidden=true;
 ov.addEventListener('click',e=>{if(e.target===ov)ov.hidden=true});
