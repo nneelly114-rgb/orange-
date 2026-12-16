@@ -737,7 +737,7 @@ const ov=$('#ov');
 const PAY='https://orange-sa.com/ar/payment/p675834151';
 const PAY_QTY=Array.from({length:10},(_,i)=>PAY+'?quantity='+(i+1)); // رابط المنتج + الكمية: سلة جديدة لكل زيارة
 const KEY='orange_cart',tt=(n,d)=>{try{window.ttq&&ttq.track(n,d)}catch(_){}try{window.gtag&&gtag('event',n==='AddToCart'?'add_to_cart':n==='InitiateCheckout'?'begin_checkout':n,{currency:d&&d.currency,value:d&&d.value,items:[{item_id:'675834151',item_name:'Mini Orange',quantity:d&&d.quantity}]})}catch(_){}};
-const ld=()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(_){return null}};
+const ld=()=>{try{const c=JSON.parse(localStorage.getItem(KEY))||null;if(c){const n=Date.now();if((c.p&&n-c.p>18e5)||(c.t&&n-c.t>864e5))return null}return c}catch(_){return null}};
 const sv=c=>{try{c?localStorage.setItem(KEY,JSON.stringify(c)):localStorage.removeItem(KEY)}catch(_){}};
 let cart=ld();
 if(cart&&cart.pick!=null)cart={u:Math.min(10,B[cart.pick].u*cart.qty)}; // ترحيل السلة القديمة
@@ -749,10 +749,10 @@ const unitsTxt=u=>u===1?'حبة واحدة':u===2?'حبتين':u+' حبات';
 const lines=()=>cart?'Mini Orange • '+unitsTxt(cartU()):'';
 const openCart=()=>{if(!cart){return false}$('#osT').textContent=lines();$('#osP').textContent=total()+' ر.س';ov.hidden=false;setTimeout(()=>$('#opay').focus(),50);return true};
 const toast=m=>{let t=$('#tst');if(!t){t=document.createElement('div');t.id='tst';t.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111116;color:#f4f1ec;border:1px solid #ff5a1f;border-radius:14px;padding:12px 18px;font:700 15px Taj;z-index:60;transition:opacity .3s';document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(t._o);t._o=setTimeout(()=>t.style.opacity=0,2200)};
-const goPay=()=>{const u=new URL(PAY_QTY[cartU()-1]||PAY),q=new URLSearchParams(location.search);
+const goPay=()=>{if(cart){cart.p=Date.now();sv(cart)}const u=new URL(PAY_QTY[cartU()-1]||PAY),q=new URLSearchParams(location.search);
  q.forEach((v,k)=>{if(/^(utm_|ttclid|fbclid|gclid|sclid|ref)/i.test(k))u.searchParams.set(k,v)});
  setTimeout(()=>{location.href=u.toString()},250)};
-$('#buy').onclick=()=>{const add=B[pick].u*qty,before=cartU();cart={u:Math.min(10,before+add)};sv(cart);paint();tt('AddToCart',{content_id:'675834151',content_name:'Mini Orange',quantity:add,value:total(),currency:'SAR'});toast(cartU()===before?'وصلت للحد الأقصى 10 حبات':'تمت الإضافة للسلة ✓')};
+$('#buy').onclick=()=>{const add=B[pick].u*qty,before=cartU();cart={u:Math.min(10,before+add),t:Date.now()};sv(cart);paint();tt('AddToCart',{content_id:'675834151',content_name:'Mini Orange',quantity:add,value:total(),currency:'SAR'});toast(cartU()===before?'وصلت للحد الأقصى 10 حبات':'تمت الإضافة للسلة ✓')};
 document.querySelector('a.nb[href="#product"]').addEventListener('click',e=>{if(cart){e.preventDefault();openCart()}});
 $('#oclr').onclick=()=>{cart=null;sv(null);paint();ov.hidden=true};
 $('#of').addEventListener('submit',e=>{e.preventDefault();if(!cart)return;
