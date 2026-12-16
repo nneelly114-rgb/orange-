@@ -744,7 +744,7 @@ const PAY_QTY=[PAY,PAY_BUNDLE[1],PAY_BUNDLE[2],PAY4,
 'https://orange-sa.com/checkout-next/G3mWMKwNER1O8gbBAa67yPX5GJVeqmD0NzMpxzq5eVdYlrLkJjnD9420?lang=ar&&currency=SAR',
 'https://orange-sa.com/checkout-next/g906oyYVGDLnzAXmbKe54v3BNg6V751KVYopqWljRNBxa231rMdOEk8Z?lang=ar&&currency=SAR',
 'https://orange-sa.com/checkout-next/gGeXKqx34nEByz081DJZVQa5r3l9yAWzW5VQRmarwA92YoOkb5Mldj6W?lang=ar&&currency=SAR']; // رابط لكل كمية 1..10
-const KEY='orange_cart',tt=(n,d)=>{try{window.ttq&&ttq.track(n,d)}catch(_){}};
+const KEY='orange_cart',tt=(n,d)=>{try{window.ttq&&ttq.track(n,d)}catch(_){}try{window.gtag&&gtag('event',n==='AddToCart'?'add_to_cart':n==='InitiateCheckout'?'begin_checkout':n,{currency:d&&d.currency,value:d&&d.value,items:[{item_id:'675834151',item_name:'Mini Orange',quantity:d&&d.quantity}]})}catch(_){}};
 const ld=()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(_){return null}};
 const sv=c=>{try{c?localStorage.setItem(KEY,JSON.stringify(c)):localStorage.removeItem(KEY)}catch(_){}};
 let cart=ld();
@@ -760,11 +760,11 @@ const toast=m=>{let t=$('#tst');if(!t){t=document.createElement('div');t.id='tst
 const goPay=()=>{const u=new URL(PAY_QTY[cartU()-1]||PAY),q=new URLSearchParams(location.search);
  q.forEach((v,k)=>{if(/^(utm_|ttclid|fbclid|gclid|sclid|ref)/i.test(k))u.searchParams.set(k,v)});
  setTimeout(()=>{location.href=u.toString()},250)};
-$('#buy').onclick=()=>{const add=B[pick].u*qty,before=cartU();cart={u:Math.min(10,before+add)};sv(cart);paint();tt('AddToCart',{content_id:'1627582468',content_name:'Mini Orange',quantity:add,value:total(),currency:'SAR'});toast(cartU()===before?'وصلت للحد الأقصى 10 حبات':'تمت الإضافة للسلة ✓')};
+$('#buy').onclick=()=>{const add=B[pick].u*qty,before=cartU();cart={u:Math.min(10,before+add)};sv(cart);paint();tt('AddToCart',{content_id:'675834151',content_name:'Mini Orange',quantity:add,value:total(),currency:'SAR'});toast(cartU()===before?'وصلت للحد الأقصى 10 حبات':'تمت الإضافة للسلة ✓')};
 document.querySelector('a.nb[href="#product"]').addEventListener('click',e=>{if(cart){e.preventDefault();openCart()}});
 $('#oclr').onclick=()=>{cart=null;sv(null);paint();ov.hidden=true};
 $('#of').addEventListener('submit',e=>{e.preventDefault();if(!cart)return;
- tt('InitiateCheckout',{content_id:'1627582468',quantity:cartU(),value:total(),currency:'SAR'});
+ tt('InitiateCheckout',{content_id:'675834151',quantity:cartU(),value:total(),currency:'SAR'});
  goPay()});
 $('#oc').onclick=()=>ov.hidden=true;
 ov.addEventListener('click',e=>{if(e.target===ov)ov.hidden=true});
