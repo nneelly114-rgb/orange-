@@ -165,7 +165,7 @@ header{position:sticky;top:0;z-index:20;background:#07070acc;backdrop-filter:blu
    <a class="nb" href="#product" aria-label="السلة"><svg class="ic"><use href="#cart"/></svg><i id="cartN">0</i></a>
   </div>
  </div>
-</header>
+<div class="ckb" id="ckb" hidden><div class="wrap"><span id="ckT"></span><button type="button" id="ckGo">إتمام الدفع</button></div></div></header>
 <div class="drawer" id="drawer" hidden><nav><a href="#home">الرئيسية</a><a href="#product">Mini Orange</a><a href="#home" data-jump="features">المزايا</a><a href="#home" data-jump="offers">العروض</a><a href="https://orange-sa.com/ar">متجر سلة</a><img class="dlogo" src="img/logo.png" alt="ORANGE"></nav></div>
 
 <main id="home" class="view">
@@ -743,7 +743,7 @@ let cart=ld();
 if(cart&&cart.pick!=null)cart={u:Math.min(10,B[cart.pick].u*cart.qty)}; // ترحيل السلة القديمة
 const cartU=()=>cart?Math.min(10,cart.u):0;
 const total=()=>cart?OFFER[cartU()-1]:0;
-const paint=()=>{$('#cartN').textContent=cartU()};
+const paint=()=>{const u=cartU(),b=$('#ckb');$('#cartN').textContent=u;if(b){b.hidden=!u;document.body.classList.toggle('hc',!!u);if(u)$('#ckT').textContent='سلتك: '+(u===1?'حبة واحدة':u===2?'حبتين':u+' حبات')+' • '+OFFER[u-1]+' ر.س'}};
 paint();
 const unitsTxt=u=>u===1?'حبة واحدة':u===2?'حبتين':u+' حبات';
 const lines=()=>cart?'Mini Orange • '+unitsTxt(cartU()):'';
@@ -754,7 +754,7 @@ const goPay=()=>{if(cart){cart.p=Date.now();sv(cart)}const u=new URL(PAY_QTY[car
  setTimeout(()=>{location.href=u.toString()},250)};
 $('#buy').onclick=()=>{const add=B[pick].u*qty,before=cartU();cart={u:Math.min(10,before+add),t:Date.now()};sv(cart);paint();tt('AddToCart',{content_id:'675834151',content_name:'Mini Orange',quantity:add,value:total(),currency:'SAR'});toast(cartU()===before?'وصلت للحد الأقصى 10 حبات':'تمت الإضافة للسلة ✓')};
 document.querySelector('a.nb[href="#product"]').addEventListener('click',e=>{if(cart){e.preventDefault();openCart()}});
-$('#oclr').onclick=()=>{cart=null;sv(null);paint();ov.hidden=true};
+$('#ckGo').onclick=()=>openCart();$('#oclr').onclick=()=>{cart=null;sv(null);paint();ov.hidden=true};
 $('#of').addEventListener('submit',e=>{e.preventDefault();if(!cart)return;
  tt('InitiateCheckout',{content_id:'675834151',quantity:cartU(),value:total(),currency:'SAR'});
  goPay()});
