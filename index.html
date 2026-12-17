@@ -63,7 +63,7 @@ html.lt .bx{background:linear-gradient(160deg,#fff,#f1ede7);border-color:#000000
 html.lt .meter{background:#0000001a}
 html.lt .cfc small,html.lt .ln span,html.lt .rc small,html.lt footer p,html.lt .rating{color:#7a746b}
 html.lt .ln .t s{color:#a39d94}
-html.lt .rc{background:#fff;border-color:#00000026}
+html.lt .rc,html.lt .rvs{background:#fff;border-color:#00000026}
 html.lt .rc p{color:#5a554d}
 html.lt .pay span{color:#5a554d;border-color:#0000001c}
 html.lt .gal{background:radial-gradient(70% 60% at 50% 55%,#ff5a1f40,transparent 70%),#fff;border-color:#0000001a}
@@ -448,19 +448,28 @@ header{position:sticky;top:0;z-index:20;background:#07070acc;backdrop-filter:blu
 
 <!-- REVIEWS -->
 <style>
-.rev{margin-top:24px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.rc{flex:0 0 min(280px,80%);scroll-snap-align:start;background:#121217;border:1px solid #ffffff1a;border-radius:20px;padding:18px}
+.rvs{display:flex;align-items:center;gap:16px;margin-top:22px;padding:16px 18px;border:1px solid #ffffff1a;border-radius:20px;background:#121217}
+.rvs b{font-size:42px;line-height:1;font-weight:800}
+.rvs small{display:block;font-size:13px;color:#8d887f;margin-top:5px}
+.rev{margin-top:12px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.rev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.rev{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rc{background:#121217;border:1px solid #ffffff1a;border-radius:20px;padding:18px}
 .stars{display:flex;gap:2px}.stars svg{width:15px;height:15px;fill:var(--o2);stroke:none}
-.rc p{font-size:14px;color:#c9c4bb;line-height:1.7;margin:10px 0}
+.rc .rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.rc p{font-size:14px;color:#c9c4bb;line-height:1.7;margin:10px 0 0;white-space:pre-line;overflow-wrap:anywhere}
 .rc small{font-size:13px;font-weight:700;color:#8d887f}
-.rev.mq{display:block;position:relative;overflow:hidden;scroll-snap-type:none;padding:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.rev.mq .rtk{display:flex;gap:12px;width:max-content;direction:ltr;will-change:transform}
-.rev.mq .rc{direction:rtl;flex:0 0 min(280px,72vw)}
+.rc time{font-size:12px;color:#8d887f}
+.rc .vf{display:block;font-size:12px;color:var(--o2);margin-top:8px}
+.rvm{display:block;margin:16px auto 0;padding:12px 26px;border-radius:999px;border:1px solid #ffffff26;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.rvm:hover{border-color:var(--o2)}
 </style>
 <section class="sec"><div class="wrap">
  <div class="kick">آراء العملاء</div>
  <h2>وش قالوا عنه</h2>
+ <div class="rvs"><b>5.0</b><div><div class="stars" id="st3"></div><small>بناءً على 52 تقييم · 98% خمس نجوم · 100% أوصوا بالمنتج</small></div></div>
  <div class="rev" id="rev"></div>
+ <button class="rvm" id="rvm" type="button"></button>
 </div></section>
 
 <!-- SUPPORT -->
@@ -692,17 +701,13 @@ $('#devs').innerHTML=Array(4).fill(['pad','lap','phn','tab'].map(i=>`<svg class=
 // stars
 const star='<svg><use href="#star"/></svg>'.repeat(5);
 $('#st2').innerHTML=star;
-const RV=[['ابو صالح القحطاني','حجمه صغير مره، داخل الجيب وما يبين أبدًا. الشحن سريع ويقضي الغرض يوم كامل.'],['حمد','استخدمه مع الجوال ومع يد البلايستيشن، ما فيه أي إعاقة ولا فوضى أسلاك. ممتاز'],['ريم العتيبي','كنت متردده بسبب الحجم، لكن صراحة فاجأني. عملي جدًا في الطلعات'],['محمد السهلي','عملي جدًا وحجمه ممتاز، يشحن بسرعة ويدخل الجيب بسهولة. كنت أتمنى السعة تكون أكبر شوي، غير كذا ممتاز للاستخدام اليومي'],['راكان','المنتج عملي كنت اتمنى لو فيه منه اللون الأسود']];
-$('#rev').innerHTML=RV.map(r=>`<div class="rc"><div class="stars">${star}</div><p>${r[1]}</p><small>${r[0]}</small></div>`).join('');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const rv=$('#rev'),set=rv.innerHTML;rv.classList.add('mq');rv.innerHTML=`<div class="rtk">${set.repeat(4)}</div>`;
- const tk=rv.querySelector('.rtk'),cards=[...tk.children],per=3;let x=null,lt=performance.now(),on=true,hov=false;
- new IntersectionObserver(e=>on=e[0].isIntersecting).observe(rv);
- rv.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hov=true});rv.addEventListener('pointerleave',()=>hov=false);
- const fr=t=>{const dt=Math.min(.05,(t-lt)/1000);lt=t;const W=rv.clientWidth;
-  if(on&&W){const sw=cards[per].offsetLeft-cards[0].offsetLeft;if(x===null)x=-sw;
-
-   if(!hov)x+=40*dt;if(x>=0)x-=sw;tk.style.transform=`translateX(${x.toFixed(2)}px)`}
-  requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+const RV=[["طارق الرشيدي",5,"9/10/2026","المنتج يفوز جوده وأداء ويستاهل كل ريال 🤍"],["عبدالرحمن",5,"7/10/2026","اولا المنتج ماشاء الله من اول تجربه بين كفائته وتبقى اقوى واجمل فكره ومنتج هالسنه خفيف ولاحوسه اسلاك ولا شي وللأمانه الكوالتي عالي والله ..وننتظر افكار جديده وربي يوفق الجميع😍🧡🧡"],["زائر",0,"30/9/2026","سلام عليكم على الجميع اول شيء جربته من اول يوم والله العضيم يستهل اكثر من مررره اجربه والله العضيم مو اعلان بس يستهل يستهل وكلام كل صادق وامانه العب وانا مرتاح بدون ازعاج سلاك الحشن قروشت الشحن طويل قصير مايشحن زين والله العضيم ثم والله اقل من 40 دقيقه او30 دقيقه البطايه وصلت76 وصلت شحن سماعة حق العب 80 مافيه ايت حراره وخفيفه يطول الحشن اصراحه مو اعلان اول تصنيع سعودي ويستحق للدعم هذ والله يشهد على اللي اقوله معكم ريان العنزي"],["حمد الفاضل",5,"22/9/2026","فكرة المنتج بطله ورائعة وفعلا كونه دون اسلاك وبحجم صغير اصبح كفؤ انه يفزع لك وقت الحاجه.\nملاحظاتي اثناء الاستخدام: حاليا تقريبا شهر استعمال واقدر اقول ان الستاند لو يكون اقوى يحسن التجربه وهذا شي فرعي مايأثر ع التجربه ككل، ثانيا الشاحن في حال ان الجوال صفر بالميه ماراح يشحنه كامل لكن بيشحنه بنسبه فوق ٧٠% بالراحه وهذا طبعا بالاول يعتمد على سعة بطارية الهاتف، وشكرا."],["نايف",5,"22/9/2026","ما شاء الله، الباور بانك جميل جدًا وجودته ممتازة 👌🏻 تصميم أنيق وحجمه مناسب، والأهم أنه عملي ويخدم بشكل ممتاز. الشحن سريع والبطارية ممتازة، ومن المنتجات اللي فعلًا تستاهل الاقتناء. تجربة جميلة وأنصح فيه وبقوة ⭐️⭐️⭐️⭐️⭐️"],["ناصر",5,"22/9/2026","المنتج جداً رهيب وخفيف وعملي والله انصح الكل فيه"],["Mohamed",5,"21/9/2026","والله فادني المنتج انصح فيه"],["Abdulmalik Alghamdi",5,"21/9/2026","المنتج ولا غلطه خفيف ويشحن بسرعه ويرافقك باي مكان ولا تتقروش معه"],["فارس الزهراني",5,"21/9/2026","منتج جبار جدا و فكره رائعه يفيد الناس كلهم نفس م فادني وانا عسكري في الجيش اهنيكم ي ابطال 🤍"],["عبدالرحمن العمري",5,"21/9/2026","والله جامد ويجمل معك وشحنه سهل"],["عبدالكريم الحربي",5,"21/9/2026","منتجع اسطوري جربته كويس يفك ازمة 👌🏻"],["صالح القرني",5,"21/9/2026","منتج يستاهل كل ريال تدفعه ولله اطلب ونت مغمض"],["اسامه الجابري",5,"21/9/2026",""],["عبدالله القحطاني",5,"21/9/2026",""],["نواف",5,"20/9/2026","اكثر من رائع شكرًا لكم❤️"],["محمد",5,"20/9/2026","منتج ما شاء الله تبارك الرحمن عليه تتكلم عن شكله الصغير ولا وسائل الحمايه بعد الله ستغنيك عن كثير اشياء ولا عن سرعه شحنه والتنقل فيه منتج باهر للامانه ما شاء الله"],["علي القحطاني",5,"20/9/2026","المنتج رهيب جدا"],["عبدالله الراشدي",5,"17/9/2026","المنتج جدا ممتاز"],["خالد",5,"16/9/2026","المنتج عملي جدا وأفادني بشكل كبير ينقصه فقط زيادة فسعة البطارية"],["فهد الفيفي",5,"16/9/2026","جبار انصح فيه الصراحة ويشحت بسرعة ويفلل بسرعة كان اكثر من المتوقع واورنج استمروا🤩❤️"],["راكان العتيبي",5,"16/9/2026","شركة الشحن كويسة"],["معاذ العنزي",5,"16/9/2026","افضل منتج"],["Anas madani",5,"16/9/2026","مفيد جدا والاحلى ينشحن بكل مكان"],["عبدالرحمن الحربي",0,"16/9/2026","منتج رهيب جدا صراحه حلاته انه تقدر تشيله في كل مكان ولا تشيل هم انه يكون ثقيل او ما يجي في جيبك"],["سامي الزيداني",5,"16/9/2026","والله منتج راااائع بدون مبالغه\nاهداف شرائي له كانت كثيررره وكلها تحققت\nيد سوني، سماعه سوني، جوال\nوالاهم فادني كثير بالدوام اليوم لان دايم ما أشيل معاي باور بانك كبير بما انه متعب، وينتهي شحن أيبادي بالوقت الغلط"],["عبدالله",5,"16/9/2026","ماشاءالله منتج جميل وافادني كثير ب اوقات ماعندي شاحن فيه وانقذني وصغير يمديك تشيله ب اي مكان ويشحن بسرعه ماشاءالله تبارك الله انصحكم فيه"],["ايمن",5,"10/9/2026","ممتاز الله يسعدهم على اسلوبهم وحجمه صغير وباذن يسون الوان"],["مشاري",5,"10/9/2026","جامد والله 1/ يشحن جوالك بسرعه 2/ اذا بغيت تشحنه مب تقعد ساعه لا ربع ساعه و شاحن وصغير تقدر تاخذه معك بجيبك منتج خرافي بمعنى الكلمه ماندمت اني طلبته والله"],["عبدالله",5,"9/9/2026",""],["العمري سعود",5,"9/9/2026",""],["عبدالعزيز",5,"8/9/2026","منتج جميل جدا"],["وليد عبدالله",5,"7/9/2026",""],["سامي الجهني",5,"5/9/2026","10/10"],["محمد حمودي",5,"5/9/2026",""],["بندر رمضان الجيزاني",5,"2/9/2026","والله العظيم مو مجامله لكن المنتج هذا من افضل مايكون ماشاءالله تبارك الله شحن سريع وبدون حراره هذا المنقذ والله في الطلعات، أورنج شكرا على المنتج البطل🧡🤝"],["Abdullah",4,"2/9/2026","ممتاز"],["عبدالله",5,"26/8/2026",""],["Rakan Al samih",5,"17/8/2026",""],["مفرح شيحان",5,"17/8/2026",""],["صالح",5,"15/8/2026",""],["سلطان",5,"12/8/2026","أفخم منتج"],["حسن كريري",0,"12/8/2026","خفيف وحجمه ممتاز وجودته مره ممتازه\nانصح فيه وبشده"],["بدر العتيبي",5,"9/8/2026","رهيب وخفيف ويمداك كمان تشبك سلك من ورا اذا جوالك ما يدعم"],["عمر محمد",5,"8/8/2026","رهيب جدًا"],["فهد المالكي",5,"8/8/2026","جدا رائع ومفيد انه يعطيك دفعه خلال دوامك او خلال يومك ويشحن بسرعه"],["SAM",5,"6/8/2026","منتج جبار للامانه جربته و يفك ازمه ع حجمه لا انه يضايق ولا انه مزعج ب حجمه و يفلل لك جوال و سريع شكرا لكم ع هاذا الاختراع الجميل"],["حازم الجهني",5,"6/8/2026","الشحن الصراحه اشكرهم عليه ما يتعدا خمسه ايام و اتوقع مافيه اسرع من كذا"],["محمد",5,"6/8/2026","تبغاها من الحجم ولا الشحن السريع ولا الشكل؟ تاريخي فعلاً🤍"],["مازن",5,"5/8/2026",""],["ABDULAZiZ ALMARZOUKI",5,"26/7/2026","والله بصراحة المنتج ممتاز ويفك أزمة وحتى شحنه ممتاز حقيقي أشكركم على المنتج الجميل هذا"],["مشعل الحربي",5,"23/7/2026","ممتاز جدا"],["الاميرة لطيفة ال سعود",5,"23/7/2026","سريع و يجنن و ١٠ من ١٠"],["فارس القحطاني",5,"23/7/2026","بسم الله ما شاء الله جميل الى ابعد درجه وحجمه كويس ويشحن الجوال بسرعه + انصح فيه و بقوه"],["ريان سعد الرشيدي",5,"23/7/2026","منتج رائع"],["عبدالله",5,"23/7/2026","تاريخي"],["نور عبدالله",0,"26/5/2026","جميل جدًا وعملي انصح فيه"],["ali N",0,"23/4/2026","رهيب مره ما توقعت 👌🏻"],["وضاح القيسي",0,"23/4/2026","جميل"],["وضاح القيسي",0,"23/4/2026","منتج خفيف وحجمه صغير و الموصفات المذكوره موجوده فيه 👍👍 جميل"]];
+$('#st3').innerHTML=star;
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const rcard=r=>`<div class="rc"><div class="rh"><small>${esc(r[0])}</small><time>${r[2]}</time></div>${r[1]?`<div class="stars">${'<svg><use href="#star"/></svg>'.repeat(r[1])}</div>`:''}${r[3]?`<p>${esc(r[3])}</p>`:''}${r[1]?'<span class="vf">مشتري موثَّق</span>':''}</div>`;
+let rn=0;const rvm=$('#rvm');
+const rmore=()=>{$('#rev').insertAdjacentHTML('beforeend',RV.slice(rn,rn+9).map(rcard).join(''));rn=Math.min(RV.length,rn+9);if(rn>=RV.length)rvm.remove();else rvm.textContent='عرض المزيد ('+(RV.length-rn)+')'};
+rvm.addEventListener('click',rmore);rmore();
 // bundles (sample prices)
 const B=[{n:'حبة وحدة',s:'لك أنت • شامل التوصيل',p:99,w:0,u:1},{n:'حبتين',s:'لك ولغالي عليك • توصيل مجاني',p:149,w:198,pop:'الأكثر طلبًا',u:2},{n:'3 حبات',s:'للعائلة • أعلى توفير',p:199,w:297,u:3}];
 const INST=[24.75,39.96,52.60]; // قسط شهري لكل باقة (SAR/شهر)
