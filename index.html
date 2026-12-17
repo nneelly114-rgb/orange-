@@ -686,7 +686,8 @@ html.lt .inst .dot{background:#c9c3b9}
 const $=s=>document.querySelector(s);
 // marquee
 const perks=['ضمان سنتين','استبدال فوري','استرجاع خلال يومين','الدفع عند الاستلام'];
-$('#mq').innerHTML=Array(6).fill(perks).flat().map(t=>`<span>${t}</span>`).join('');
+$('#mq').innerHTML=Array(4).fill(perks).flat().map(t=>`<span>${t}</span>`).join('');
+{const mq=$('#mq'),rs=()=>{mq.style.animation='none';void mq.offsetWidth;mq.style.animation=''};addEventListener('load',rs);addEventListener('pageshow',rs);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rs()})}
 $('#devs').innerHTML=Array(4).fill(['pad','lap','phn','tab'].map(i=>`<svg class="ic" aria-hidden="true"><use href="#${i}"/></svg>`).join('')).join('');
 // stars
 const star='<svg><use href="#star"/></svg>'.repeat(5);
