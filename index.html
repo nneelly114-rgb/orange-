@@ -449,10 +449,10 @@ header{position:sticky;top:0;z-index:20;background:#07070acc;backdrop-filter:blu
 <!-- REVIEWS -->
 <style>
 .rev{margin-top:24px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.rc{flex:0 0 min(280px,80%);scroll-snap-align:start;background:#121217;border:1px dashed #ffffff26;border-radius:20px;padding:18px}
+.rc{flex:0 0 min(280px,80%);scroll-snap-align:start;background:#121217;border:1px solid #ffffff1a;border-radius:20px;padding:18px}
 .stars{display:flex;gap:2px}.stars svg{width:15px;height:15px;fill:var(--o2);stroke:none}
-.rc p{font-size:14px;color:#8d887f;line-height:1.7;margin:10px 0}
-.rc small{font-size:12px;color:#625e57}
+.rc p{font-size:14px;color:#c9c4bb;line-height:1.7;margin:10px 0}
+.rc small{font-size:13px;font-weight:700;color:#8d887f}
 .rev.mq{display:block;position:relative;overflow:hidden;scroll-snap-type:none;padding:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .rev.mq .rtk{display:flex;gap:12px;width:max-content;direction:ltr;will-change:transform}
 .rev.mq .rc{direction:rtl;flex:0 0 min(280px,72vw)}
@@ -692,7 +692,8 @@ $('#devs').innerHTML=Array(4).fill(['pad','lap','phn','tab'].map(i=>`<svg class=
 // stars
 const star='<svg><use href="#star"/></svg>'.repeat(5);
 $('#st2').innerHTML=star;
-$('#rev').innerHTML=[1,2,3].map(i=>`<div class="rc"><div class="stars">${star}</div><p>${i===1?'هنا تظهر تقييمات عملائك الحقيقية من سلة.':'مكان تقييم عميل.'}</p><small>اسم العميل • مشتري موثّق</small></div>`).join('');
+const RV=[['ابو صالح القحطاني','حجمه صغير مره، داخل الجيب وما يبين أبدًا. الشحن سريع ويقضي الغرض يوم كامل.'],['حمد','استخدمه مع الجوال ومع يد البلايستيشن، ما فيه أي إعاقة ولا فوضى أسلاك. ممتاز'],['ريم العتيبي','كنت متردده بسبب الحجم، لكن صراحة فاجأني. عملي جدًا في الطلعات'],['محمد السهلي','عملي جدًا وحجمه ممتاز، يشحن بسرعة ويدخل الجيب بسهولة. كنت أتمنى السعة تكون أكبر شوي، غير كذا ممتاز للاستخدام اليومي'],['راكان','المنتج عملي كنت اتمنى لو فيه منه اللون الأسود']];
+$('#rev').innerHTML=RV.map(r=>`<div class="rc"><div class="stars">${star}</div><p>${r[1]}</p><small>${r[0]}</small></div>`).join('');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const rv=$('#rev'),set=rv.innerHTML;rv.classList.add('mq');rv.innerHTML=`<div class="rtk">${set.repeat(4)}</div>`;
  const tk=rv.querySelector('.rtk'),cards=[...tk.children],per=3;let x=null,lt=performance.now(),on=true,hov=false;
  new IntersectionObserver(e=>on=e[0].isIntersecting).observe(rv);
