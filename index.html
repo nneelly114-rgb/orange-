@@ -156,7 +156,7 @@ header{position:sticky;top:0;z-index:20;background:#07070acc;backdrop-filter:blu
  <div class="wrap nav">
   <div class="side">
    <button class="nb menu" id="openMenu" aria-label="القائمة"><svg class="ic mnu" viewBox="0 0 24 24"><path pathLength="1" d="M20 7H4"/><path pathLength="1" d="M20 12H4"/><path pathLength="1" d="M14 17H4"/></svg></button>
-   <nav class="links"><a href="#home">الرئيسية</a><a href="#product">المنتج</a><a href="#home" data-jump="features">المزايا</a><a href="#home" data-jump="offers">العروض</a></nav>
+   <nav class="links"><a href="#home">الرئيسية</a><a href="#product">المنتج</a><a href="#home" data-jump="features">المزايا</a><a href="#home" data-jump="offers">العروض</a><a href="#home" data-jump="support">الدعم</a></nav>
   </div>
   <a class="logo" href="#home" aria-label="Orange الرئيسية"><img src="img/logo.png" alt="ORANGE"></a>
   <div class="side l">
@@ -166,7 +166,7 @@ header{position:sticky;top:0;z-index:20;background:#07070acc;backdrop-filter:blu
   </div>
  </div>
 <div class="ckb" id="ckb" hidden><div class="wrap"><span id="ckT"></span><button type="button" id="ckQ" class="ckq" aria-expanded="false" aria-controls="ckL">تعديل الكمية</button><button type="button" id="ckGo">إتمام الدفع</button></div><div class="ckl" id="ckL" hidden role="listbox" aria-label="اختر الكمية"></div></div></header>
-<div class="drawer" id="drawer" hidden><nav><a href="#home">الرئيسية</a><a href="#product">Mini Orange</a><a href="#home" data-jump="features">المزايا</a><a href="#home" data-jump="offers">العروض</a><a href="https://orange-sa.com/ar">متجر سلة</a><img class="dlogo" src="img/logo.png" alt="ORANGE"></nav></div>
+<div class="drawer" id="drawer" hidden><nav><a href="#home">الرئيسية</a><a href="#product">Mini Orange</a><a href="#home" data-jump="features">المزايا</a><a href="#home" data-jump="offers">العروض</a><a href="#home" data-jump="support">الدعم</a><a href="https://orange-sa.com/ar">متجر سلة</a><img class="dlogo" src="img/logo.png" alt="ORANGE"></nav></div>
 
 <main id="home" class="view">
 <!-- HANGTAG:start (احذف من هنا إلى HANGTAG:end لإزالة الكرت) -->
@@ -453,6 +453,48 @@ header{position:sticky;top:0;z-index:20;background:#07070acc;backdrop-filter:blu
  <div class="rev" id="rev"></div>
 </div></section>
 
+<!-- SUPPORT -->
+<style>
+.sup{display:grid;gap:12px;margin-top:26px}
+@media(min-width:720px){.sup{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sc{background:linear-gradient(160deg,#16161c,#0e0e12);border:1px solid #ffffff12;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+.sc:hover{border-color:#ff5a1f55}
+.sc .ic2{width:42px;height:42px;border-radius:13px;background:#ff5a1f1f;color:var(--o2);display:flex;align-items:center;justify-content:center}
+.sc .ic2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sc b{font:800 18px Taj}
+.sc p{font-size:14px;color:var(--mut);line-height:1.7;margin:0}
+.sc a.sl{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;height:46px;border-radius:14px;font:800 15px Taj;background:var(--o);color:#fff;padding:0 18px}
+.sc a.sl.g{background:none;border:1px solid #ff5a1f66;color:var(--ink)}
+.sc .lt2{direction:ltr;unicode-bidi:plaintext;font:700 14px Plex;color:var(--ink)}
+html.lt .sc{background:#fff;border-color:#0000001a}
+</style>
+<section class="sec" id="support"><div class="wrap">
+ <div class="kick">الدعم والتواصل</div>
+ <h2>نخدمك قبل الطلب وبعده</h2>
+ <p class="sub">عندك سؤال عن Mini Orange أو طلبك؟ كلمنا وبنرد عليك بأسرع وقت.</p>
+ <div class="sup">
+  <div class="sc">
+   <span class="ic2"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+   <b>واتساب</b>
+   <p>أسرع طريقة للتواصل: اسأل عن المنتج أو الطلب أو الاستبدال.</p>
+   <span class="lt2">+966 54 157 8001</span>
+   <a class="sl" href="https://wa.me/966541578001?text=%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20Mini%20Orange" target="_blank" rel="noopener">كلمنا على واتساب</a>
+  </div>
+  <div class="sc">
+   <span class="ic2"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span>
+   <b>البريد الإلكتروني</b>
+   <p>للاستفسارات والملاحظات، نرد عليك خلال يوم عمل.</p>
+   <span class="lt2">orangeworld.sa@gmail.com</span>
+   <a class="sl g" href="mailto:orangeworld.sa@gmail.com">أرسل إيميل</a>
+  </div>
+  <div class="sc">
+   <span class="ic2"><svg viewBox="0 0 24 24"><path d="M12 3.5l7.5 3.4v5c0 4.4-3.1 7.6-7.5 9.1-4.4-1.5-7.5-4.7-7.5-9.1v-5z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6"/></svg></span>
+   <b>ضمان وخدمة ما بعد البيع</b>
+   <p>ضمان سنتين، واستبدال فوري، وتوصيل سريع. لو صار شي، تواصل معنا وبنحله.</p>
+  </div>
+ </div>
+</div></section>
+
 <!-- FOOTER -->
 <style>
 footer{margin-top:80px;padding:40px 0 48px;border-top:1px solid var(--line);text-align:center}
@@ -698,7 +740,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-jump],[dat
  if(location.hash===a.getAttribute('href')){route();e.preventDefault();}});
 const route=()=>{const v=location.hash==='#product'?'product':'home';
  document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==v);
- if(jump){const el=document.getElementById(jump);jump=null;if(el)el.scrollIntoView();}else window.scrollTo(0,0);
+ if(jump){const el=document.getElementById(jump);jump=null;if(el)el.scrollIntoView();}else if(location.hash==='#support'){const el=document.getElementById('support');if(el)el.scrollIntoView();}else window.scrollTo(0,0);
  $('#drawer').hidden=true;};
 addEventListener('hashchange',route);route();
 // menu
@@ -802,7 +844,7 @@ ov.addEventListener('click',e=>{if(e.target===ov)ov.hidden=true});
  layout();requestAnimationFrame(frame)}
 // scroll reveal
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
- const sel='.htxt>*,.cta>*,.chip,.trust div,.sec .kick,.sec h2,.sub,.bx,.ln,.offer .tag,.offer h3,.offer p,.offer .btn,footer .wrap>*,.pinfo>*:not(.feat):not(.acc),.ft,.acc details';
+ const sel='.htxt>*,.cta>*,.chip,.trust div,.sec .kick,.sec h2,.sub,.bx,.ln,.offer .tag,.offer h3,.offer p,.offer .btn,.sc,footer .wrap>*,.pinfo>*:not(.feat):not(.acc),.ft,.acc details';
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.add('in');
   setTimeout(()=>{t.classList.remove('rv','in');t.style.removeProperty('--d')},1100+parseFloat(t.style.getPropertyValue('--d')||0)*1000)}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll(sel).forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.matches(sel));
